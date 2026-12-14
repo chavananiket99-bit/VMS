@@ -413,92 +413,69 @@ function saveAppointment(areAllValid){
 
 </script>
 
+<link rel="stylesheet" href="assets/css/appointment-schedule.css?v=1.1" type="text/css" />
+
+<div class="vms-appt vms-list">
 <div class="content-body">
 	<form name="BasicForm" id="BasicForm" method="post"
 					onsubmit="return false;">
-						
-					
-						<div class="card">
-						<span class="Good-Afternoon-Mahe">
-  Visitor Management System
-                
-</span>
-<!-- <label> <b style ="color: blue; font-size : 20px" class="stared">VMS system will be down at 5.30 PM to 8.30 PM on 29th Feb 2024.</b></label>  --> 
-<!--<label><b style ="color: blue; font-size : 20px" class="stared">Add Visitor 
-<img src='images/Add_visitor.png'  border="0" height="60"> option from apointment list will not be working till 20th Dec 2023.</b></label>
--->
-  <div class="Red-tab"><span class="Tab">
-  Appointments
-</span></div>
-<div class="Line-75"></div>
-<div class="Line-29"></div>
 
+	<!-- ================= PAGE HEADER ================= -->
+	<div class="vms-page-head">
+		<div>
+			<h1 class="vms-page-title">Visitor Management System</h1>
+			<p class="vms-page-sub">Appointments</p>
+		</div>
+	</div>
+<!-- <label> <b style ="color: blue; font-size : 20px" class="stared">VMS system will be down at 5.30 PM to 8.30 PM on 29th Feb 2024.</b></label>  -->
 
-							<div class="card-head">
-								<div class="card-header">
-																											
-				<div class="form-content-border"> 
-							<div class="row mg-right-0">
-        					  <!-- <div class="col-md-3 form-group floating-label textfield-box textfield-labels">
-        					  <label>Search By</label>
-         							<select name='searchBy' id = 'searchBy' class="form-control select2" aria-label="Default select example">
-  				                     <option value="VN">Visitor Name</option>
-  				                      <option value="P">Phone</option>
-  				                     <option value="C">Company</option>
-  				                     <option value="H">Host Name</option>
-			                           </select> 
+	<div class="vms-card">
 
-                                     
-        					  </div> -->
-							   <div class="col-md-3 form-group floating-label textfield-box textfield-labels">
-         							<label>Search By Visitor Name</label>
-        							<input  name="searchData" id="searchData"  type="text" placeholder="" class="form-control" autocomplete="off"><br>
-        					  </div>
-        					  
-							  <div class="col-md-3 form-group floating-label textfield-box textfield-labels">
+	<!-- ================= FILTERS ================= -->
+	<section class="vms-section">
+		<div class="vms-section-body">
+			<div class="row">
+				<div class="col-md-3 form-group floating-label textfield-box textfield-labels">
+					<label>Search By Visitor Name</label>
+					<input name="searchData" id="searchData" type="text" placeholder="" class="form-control" autocomplete="off">
+				</div>
+				<div class="col-md-3 form-group floating-label textfield-box textfield-labels">
          							<?php if($locationId == 36){?>
          								<label>Search By Visitor Phone and OTP</label>
          							<?php }else{ ?>
          								<label>Search By Visitor Phone</label>
          							<?php }?>
-        							<input  name="searchPhone" id="searchPhone"  type="text" placeholder="" class="form-control" autocomplete="off"><br>
-        					  </div>
-							  
-							  <div class="col-md-3 form-group floating-label textfield-box textfield-labels">
-         							<label>Search By Company Name</label>
-        							<input  name="searchCompany" id="searchCompany"  type="text" placeholder="" class="form-control" autocomplete="off"><br>
-        					  </div>
-        					  
-							  <div class="col-md-3 form-group floating-label textfield-box textfield-labels">
-         							<label>Search By Host Name</label>
-        							<input  name="searchHost" id="searchHost"  type="text" placeholder="" class="form-control" autocomplete="off"><br>
-        					  </div>
-        					  
-							</div>
-        					  
-        				  <div class="row mg-right-0">
-        					  <div class="col-md-3 form-group floating-label textfield-box textfield-labels">
-         							<label>From</label> <input type="date"  id="startDate" name="startDate"  class="form-control"  value=<?php echo $date; ?> />
-        						</div>
-        					  <div class="col-md-3 form-group floating-label textfield-box textfield-labels">
-         							<label>To</label> <input type="date"name="endDate" id="endDate" class="form-control"value=<?php echo $date; ?>>
-        					  </div>
-        					  
-        				  <div class="col-md-3 form-group floating-label textfield-box textfield-labels">
-         							<label>Status</label>
-        							<select class="form-control select2"  name ="type" id= "type">
-        							 <option value="***">Select ALL</option>
-					                 <option value="CI">Current Visitors</option>
-						              <option value="CO">Checked Out</option>
-						               <option value="NA" selected>Not Arrived</option>
-					                  
+					<input name="searchPhone" id="searchPhone" type="text" placeholder="" class="form-control" autocomplete="off">
+				</div>
+				<div class="col-md-3 form-group floating-label textfield-box textfield-labels">
+					<label>Search By Company Name</label>
+					<input name="searchCompany" id="searchCompany" type="text" placeholder="" class="form-control" autocomplete="off">
+				</div>
+				<div class="col-md-3 form-group floating-label textfield-box textfield-labels">
+					<label>Search By Host Name</label>
+					<input name="searchHost" id="searchHost" type="text" placeholder="" class="form-control" autocomplete="off">
+				</div>
+			</div>
 
-                                     </select>
-        					  </div>
-        					  
-        					  <div class="col-md-3 form-group floating-label textfield-box textfield-labels">
-        					  <label>Multiday</label>
-         							<select name='multiday' id = 'multiday' class="form-control select2" aria-label="Default select example">
+			<div class="row">
+				<div class="col-md-3 form-group floating-label textfield-box textfield-labels">
+					<label>From</label> <input type="date" id="startDate" name="startDate" class="form-control" value=<?php echo $date; ?> />
+				</div>
+				<div class="col-md-3 form-group floating-label textfield-box textfield-labels">
+					<label>To</label> <input type="date" name="endDate" id="endDate" class="form-control" value=<?php echo $date; ?>>
+				</div>
+				<div class="col-md-3 form-group floating-label textfield-box textfield-labels">
+					<label>Status</label>
+					<select class="form-control select2" name ="type" id= "type">
+						<option value="***">Select ALL</option>
+						<option value="CI">Current Visitors</option>
+						<option value="CO">Checked Out</option>
+						<option value="NA" selected>Not Arrived</option>
+					</select>
+				</div>
+				<div class="col-md-3 form-group floating-label textfield-box textfield-labels">
+					<label>Multiday</label>
+					<select name='multiday' id = 'multiday' class="form-control select2" aria-label="Default select example">
          							<?php if($locationId != 1){?>
   				                     <option value="0">NO</option>
   				                     <option value="***">ALL</option>
@@ -509,80 +486,73 @@ function saveAppointment(areAllValid){
   				                      <option value="1">YES</option>
   				                      
   				                      <?php }?>
-			                           </select> 
+					</select>
+				</div>
+			</div>
 
-                                     
-        					  </div>
-        					  
-                             </div>
-                             <div class="row mg-right-0">
-                             <div class="col-md-9">
-      								<label><b style ="color: red;" class="stared">To Search a visitor, Select Search By option then enter value in Search Box.</b></label>
-     		 				  </div>
-<!--                              <div class="col-md-9"> 
-      								<label><b style ="color: red;" class="stared">System will be down today from 6.30pm .</b></label>
-      		 				  </div> -->
-                             <div class="col-md-3">
-        					 			<button class="btn btn-red btn-xs" type="reset" id="filterReset" onclick="resetForm();" value="reset" style="margin-left:5px;float:right;margin-bottom:24px;">Reset</button>
-        					 			<button class="btn btn-red btn-xs" type="submit" id="filterSelected" value="Submit" style="margin-right:5px;float:right;margin-bottom:24px;">Go</button> 
-     		 				  </div>
-     		 				  </div>
-     		 		</div>
-					
-     		 		<div class="row">
-						<h4>
-							<b style ="color: red;" class="stared">
-								Notice : Due to some maintenance and security reasons the System will down on 8th and 9th December from 1 PM to 2.30 PM.
-							</b>
-						</h4>
-					</div>
-     		 		
-					<div class="row">
-     		 		     <div  class="col-md-9">
-     		 				 <div> <h3 class="content-header-title  d-inline-block"><legend>
+			<div class="vms-filter-actions">
+				<p class="vms-filter-hint">To Search a visitor, Select Search By option then enter value in Search Box.</p>
+				<div class="vms-actions-btns">
+					<button class="btn btn-red btn-xs vms-btn vms-btn-outline" type="reset" id="filterReset" onclick="resetForm();" value="reset">Reset</button>
+					<button class="btn btn-red btn-xs vms-btn vms-btn-primary" type="submit" id="filterSelected" value="Submit">Go</button>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ================= NOTICE ================= -->
+	<div class="vms-notice">
+		<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+		<span>Notice : Due to some maintenance and security reasons the System will down on 8th and 9th December from 1 PM to 2.30 PM.</span>
+	</div>
+
+	<!-- ================= APPOINTMENT LIST ================= -->
+	<section class="vms-section">
+		<div class="vms-section-head vms-toolbar">
+			<div class="vms-toolbar-left">
 				<?php  if($_SESSION['userGroupCode']=="MR" || $_SESSION['userGroupCode']=="RU"){?>
 				<?php if($locationId !="46"){ ?>
 
 					<?php if($locationId=="36"){?>
 			
-            <a class="btn btn-red" href="addappointmentMvnChakan.php" style="margin-right: 10px;border: 1px solid black;color: white;">Add Appointments</a> 
+            <a class="btn btn-red vms-btn vms-btn-primary" href="addappointmentMvnChakan.php">Add Appointments</a> 
 			<!-- <a href="addappointmentMvnChakan.php" style="color: white">&nbsp;<img src='images/add-box-line@3x.png' id="add-icon" width='20px'></a>-->
             
 			<?php //}else if($locationId == 75 || $locationId == 76 || $locationId == 77 || $locationId == 80){?>
             <?php }else if($locationId =="86" || $locationId =="87" || $locationId =="88" || $locationId =="91"){ ?>
 			<?php } else{?>
             
-				<a class="btn btn-red" href="addappointmentschedule.php" style="margin-right: 10px;border: 1px solid black;color: white;">Add Appointments</a> 
+				<a class="btn btn-red vms-btn vms-btn-primary" href="addappointmentschedule.php">Add Appointments</a> 
 			<!--		<a href="addappointmentschedule.php" style="color: white">&nbsp;<img src='images/add-box-line@3x.png'  id="add-icon"  width='20px'></a>-->
 			
             <?php } ?>
 				<?php }else{ ?>
                 
-				<a class="btn btn-red" href="addappointmentschedulehostmapl.php" style="margin-right: 10px;border: 1px solid black;color: white;">Add Appointments</a> 
+				<a class="btn btn-red vms-btn vms-btn-primary" href="addappointmentschedulehostmapl.php">Add Appointments</a> 
 			<!-- <a href="addappointmentschedulehostmapl.php" style="color: white">&nbsp;<img src='images/add-box-line@3x.png'  id="add-icon" width='20px'></a> -->
 				
                 <?php }
                 }else if(($locationId !="46") && (($_SESSION['userGroupCode']=="H")  || ($_SESSION['userGroupCode']=="CM") || ($_SESSION['userGroupCode']=="SU") || ($_SESSION['userGroupCode']=="AT") || ($_SESSION['userGroupCode']=="RUCV") )){?>
 					<?php if($locationId =="36"){?>
 				
-                <a class="btn btn-red" href="addappointmentschedulehostMVN.php" style="margin-right: 10px;border: 1px solid black;color: white;">Add Appointments</a> 
+                <a class="btn btn-red vms-btn vms-btn-primary" href="addappointmentschedulehostMVN.php">Add Appointments</a> 
            <!-- <a href="addappointmentschedulehostMVN.php" style="color: white">&nbsp;<img src='images/add-box-line@3x.png'  id="add-icon"  width='20px'></a> -->
 				
                 <?php //}else if($locationId == 75 || $locationId == 76 || $locationId == 77 || $locationId == 80){?>
                 <?php }else if($locationId =="86" || $locationId =="87" || $locationId =="88" || $locationId =="91"){ ?>
 				
-                <a class="btn btn-red" href="addappointmentscheduleHostDefence.php" style="margin-right: 10px;border: 1px solid black;color: white;">Add Appointments</a> 
+                <a class="btn btn-red vms-btn vms-btn-primary" href="addappointmentscheduleHostDefence.php">Add Appointments</a> 
 			<!-- <a href="addappointmentscheduleHostDefence.php" style="color: white">&nbsp;<img src='images/add-box-line@3x.png'  id="add-icon"  width='20px'></a> -->
 				
                 <?php }else { ?>
                 
-				<a class="btn btn-red" href="addappointmentschedulehost.php" style="margin-right: 10px;border: 1px solid black;color: white;">Add Appointments</a> 
+				<a class="btn btn-red vms-btn vms-btn-primary" href="addappointmentschedulehost.php">Add Appointments</a> 
 			<!-- <a href="addappointmentschedulehost.php" style="color: white">&nbsp;<img src='images/add-box-line@3x.png'  id="add-icon"  width='20px'></a> -->
             
 				<?php } ?>
 				<?php }else if($locationId =="46" && (($_SESSION['userGroupCode']=="H")  || ($_SESSION['userGroupCode']=="CM") || ($_SESSION['userGroupCode']=="SU") || ($_SESSION['userGroupCode']=="AT") || ($_SESSION['userGroupCode']=="RUCV"))){?>
 				
-                <a class="btn btn-red" href="addappointmentschedulehostmapl.php" style="margin-right: 10px;border: 1px solid black;color: white;">Add Appointments</a> 
+                <a class="btn btn-red vms-btn vms-btn-primary" href="addappointmentschedulehostmapl.php">Add Appointments</a> 
 				<!--	<a href="addappointmentschedulehostmapl.php" style="color: white">&nbsp;<img src='images/add-box-line@3x.png'  id="add-icon"  width='20px'></a> -->
 				
                 <?php } ?>
@@ -590,53 +560,39 @@ function saveAppointment(areAllValid){
 				<?php //if($locationId == 75 || $locationId == 76 || $locationId == 77 || $locationId == 80){?>
                 <?php if($locationId == 86 || $locationId == 87 || $locationId == 88 || $locationId == 91){?>
 				<?php }else { ?>
-					<img src='images/arrow.png' id="arrow" width='20px'>
-				Please click on add to book an Appointment
+					<span class="vms-add-hint"><img src='images/arrow.png' id="arrow" width='20px'>
+				Please click on add to book an Appointment</span>
                 <?php } ?>
-                </legend></h3></div>
-                    </div>
+			</div>
+			<?php if($_SESSION['userGroupCode']=="MR" || $_SESSION['userGroupCode']=="RU") { ?>
+			<button class="btn btn-red vms-btn vms-btn-outline" onclick="javascript:generateExport();">
+				<span class="d-md-block ">Export Excel</span>
+			</button>
+			<?php }?>
+		</div>
+		<div class="heading-elements">
+			<i class="d-md-none d-block ft-plus white"></i>
+		</div>
 
-                    <?php if($_SESSION['userGroupCode']=="MR" || $_SESSION['userGroupCode']=="RU") { ?>                   
-                    <div class="col-md-3">
-                        <button class="btn btn-red" onclick="javascript:generateExport();" style="float:right;margin:5px;">
-                            <span class="d-md-block ">Export Excel</span>
-                        </button>
-                    </div>
-                    <?php }?>
-                    
-				</div>
-				<div class="heading-elements">
-<!-- 					<button class="btn btn-red "> -->
-						<i class="d-md-none d-block ft-plus white"></i> 
-<!-- 						<span class="d-md-block ">Add New Record</span> -->
-						
-												
-	
-					
-				</div>
-     		 				  
-     		 				<div class="card-content collapse show">
+		<div class="card-content collapse show">
 			<div class="card-body card-dashboard" style="padding:0px">
 				<div id="DataTables_Table_0_wrapper" class="dataTables_wrapper dt-bootstrap4"></div>
-				<div class="row">
-					<div class="col-sm-12" style="padding-left:0px">
-						<table width="100%" class="table table-striped table-bordered custom  " id="DataTables_Table_0" role="grid" aria-describedby="DataTables_Table_0_info">
-						</table>
-						<div style="width:1500px">
-<div class="note">Note:</div>
-<div class="row">
-<div class="col-sm-2 note-img"><img border=0 src="images/greensq.jpg" id="redsq"><span style="margin: 8px 24px 16px 16px;">Current Visitors</span></div>
-<div class="col-sm-2 note-img"><img border=0 src="images/blacksq.jpg" id="blacksq"><span style="margin: 8px 24px 16px 16px;">Checked Out</span></div>
-<div class="col-sm-2 note-img"><img border=0 src="images/redsq.jpg" id="greensq"><span style="margin: 8px 24px 16px 16px;">Not Arrived</span></div>
-</div>
-					</div>
+				<div class="vms-table-wrap">
+					<table width="100%" class="table table-striped table-bordered custom  " id="DataTables_Table_0" role="grid" aria-describedby="DataTables_Table_0_info">
+					</table>
+				</div>
+				<div class="vms-legend">
+					<span class="note">Note:</span>
+					<span class="vms-legend-item"><img border=0 src="images/greensq.jpg" id="redsq"><span>Current Visitors</span></span>
+					<span class="vms-legend-item"><img border=0 src="images/blacksq.jpg" id="blacksq"><span>Checked Out</span></span>
+					<span class="vms-legend-item"><img border=0 src="images/redsq.jpg" id="greensq"><span>Not Arrived</span></span>
 				</div>
 			</div>
-		</div>  
-     		 				  
-							</div> 
-							
-						</div></div>
+		</div>
+	</section>
+
+	</div><!-- /.vms-card -->
+
 					
 					
 
@@ -1892,8 +1848,7 @@ function contacts(clientId)
 
 
 
-<!--END SOURCE CODE FOR EXAMPLE =============================== -->
-<?php include("footer.php"); ?>
+
 
 <script>
 
