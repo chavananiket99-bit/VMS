@@ -1,9 +1,6 @@
 <?php session_start();
 include("header.php");
 
-/*  echo "<pre>";
- print_r($_REQUEST);
- echo "</pre>"; *///die;
 $fN_id = "13";
 include("navigation.php");
 require_once('connectPDO.php');
@@ -32,65 +29,60 @@ $appointmentDate = $appointmentDateM[2]."-".$appointmentDateM[1]."-".$appointmen
 ?>
 
 <script>
-
-					 $(document).ready(function () {
-							
-						 						 var states = new Bloodhound({
-						 						    datumTokenizer: Bloodhound.tokenizers.obj.whitespace('value'),
-						 						    queryTokenizer: Bloodhound.tokenizers.whitespace,
-						 						   
-						 						    remote: {
-						 						      url: 'searchClientproxy.php?query=%QUERY',
-						 						      wildcard: '%QUERY',
-						 						      replace: function(url, uriEncodedQuery) {
-						 						          return url.replace("%QUERY",encodeURIComponent(uriEncodedQuery)) + '&ran=<?php  echo $r?>'
-						 						      }
-						 						      
-						 						    }
-						 						  });
+	$(document).ready(function () {
+		var states = new Bloodhound({
+			datumTokenizer: Bloodhound.tokenizers.obj.whitespace('value'),
+			queryTokenizer: Bloodhound.tokenizers.whitespace,
+			remote: {
+				url: 'searchClientproxy.php?query=%QUERY',
+				wildcard: '%QUERY',
+				replace: function(url, uriEncodedQuery) {
+					return url.replace("%QUERY",encodeURIComponent(uriEncodedQuery)) + '&ran=<?php  echo $r?>'
+				}
+			}
+		});
 						 						
-						 						  $('#clientnameV').typeahead({
-						 						    hint: false,
-						 						    highlight: true,
-						 						    minLength: 2,
-						 						    limit: 10,
-						 						  },
-						 						  {
-						 						    
-						 						    display: 'client_name',
-						 						    source: states,
-						 						    templates: {
-						 						      empty: [
-						 						        '<div class="empty-message">',
-						 						          'No Record Found',
-						 						        '</div>'
-						 						      ].join('\n')
-						 						      //suggestion: Handlebars.compile('<div><strong>{{value}}</strong> - <em>{{year}}</em></div>')
-						 						    }
-						 						  });
+		$('#clientnameV').typeahead({
+			hint: false,
+			highlight: true,
+			minLength: 2,
+			limit: 10,
+		},
+		{
+			display: 'client_name',
+			source: states,
+			templates: {
+				empty: [
+					'<div class="empty-message">',
+					'No Record Found',
+					'</div>'
+				].join('\n')
+				//suggestion: Handlebars.compile('<div><strong>{{value}}</strong> - <em>{{year}}</em></div>')
+			}
+		});
 						 						
-
-						 						$('#clientnameV').on('typeahead:selected', function(evt, item) {
-
-						 										if(document.getElementById("clientnameV")!=null){
-						 											//alert(item.client_id);
-						 											 document.getElementById("clientname").value=item.client_id;
-						 									 		    $("#clientname").parent().addClass("has-value");
-						 				               			
-						 				               			document.getElementById("clientnameV").value =item.client_name;
-						 									 		    $("#clientnameV").parent().addClass("has-value");
-							 									 		  if(document.getElementById("emailC")){
-						 				               		 document.getElementById("emailC").value=item.email;
-						 									 		    $("#emailC").parent().addClass("has-value");}
-							 									 		  if(document.getElementById("phoneC")){
-						 									 document.getElementById("phoneC").value=item.phone;
-						 									 		    $("#phoneC").parent().addClass("has-value");}
-							 									 		  if(document.getElementById("address1C")){						 									 
-						 									document.getElementById("address1C").value=item.address1;
-						 									 		    $("#address1C").parent().addClass("has-value");}
-							 									 		  if(document.getElementById("address2C")){
-						 									document.getElementById("address2C").value=item.address2;
-						 									 		    $("#address2C").parent().addClass("has-value");}
+		$('#clientnameV').on('typeahead:selected', function(evt, item) {
+			if(document.getElementById("clientnameV")!=null){
+				//alert(item.client_id);
+				document.getElementById("clientname").value=item.client_id;
+				$("#clientname").parent().addClass("has-value");
+				document.getElementById("clientnameV").value =item.client_name;
+				$("#clientnameV").parent().addClass("has-value");
+				if(document.getElementById("emailC")){
+					document.getElementById("emailC").value=item.email;
+					$("#emailC").parent().addClass("has-value");
+				}
+				if(document.getElementById("phoneC")){
+					document.getElementById("phoneC").value=item.phone;
+					$("#phoneC").parent().addClass("has-value");
+				}
+				if(document.getElementById("address1C")){						 									 
+					document.getElementById("address1C").value=item.address1;
+					$("#address1C").parent().addClass("has-value");
+				}
+				if(document.getElementById("address2C")){
+					document.getElementById("address2C").value=item.address2;
+					$("#address2C").parent().addClass("has-value");}
 							 									 		  if(document.getElementById("website")){
 						 									document.getElementById("website").value=item.website;
 						 									 		    $("#website").parent().addClass("has-value");}
@@ -422,7 +414,7 @@ $visitorstateC = "";
 		        
 		        <select id='countries' name='countries' class='form-control select2'>
 					<option value='Afghanistan'>Afghanistan</option>
-					<option value='�land Islands'>�land Islands</option>
+					<option value=' land Islands'> land Islands</option>
 					<option value='Albania'>Albania</option>
 					<option value='Algeria'>Algeria</option>
 					<option value='American Samoa'>American Samoa</option>
@@ -673,7 +665,7 @@ $visitorstateC = "";
 		        							
 							        <select id='countryofOrigin' name='countryofOrigin' class='form-control select2'>
 										<option value='Afghanistan'>Afghanistan</option>
-										<option value='�land Islands'>�land Islands</option>
+										<option value=' land Islands'> land Islands</option>
 										<option value='Albania'>Albania</option>
 										<option value='Algeria'>Algeria</option>
 										<option value='American Samoa'>American Samoa</option>
@@ -975,7 +967,7 @@ $visitorstateC = "";
 				<label>Country <b style ='color: red;' class='stared'>*</b></label>
 		        <select id='countriesC' name='countriesC' class='form-control select2'>
 					<option value='Afghanistan'>Afghanistan</option>
-					<option value='�land Islands'>�land Islands</option>
+					<option value=' land Islands'> land Islands</option>
 					<option value='Albania'>Albania</option>
 					<option value='Algeria'>Algeria</option>
 					<option value='American Samoa'>American Samoa</option>
@@ -1256,7 +1248,7 @@ $visitorstateC = "";
 		{
 			$department ="<div class='col-lg-4 form-group floating-label textfield-box textfield-labels'>
                     <label>Department <b style ='color: red;' class='stared'>*</b></label>
-                    <select id='department' name='department' class='form-control select2'> <option value='***'>Select Department</option>
+                    <select id='department' name='department' class='form-control select2'> <option value='***'>Select Department</option></select>
 		            </div>";
 
 	}
@@ -1281,7 +1273,7 @@ $visitorstateC = "";
 	
 	$meetingselect ="<div class='col-md-4 form-group floating-label textfield-box textfield-labels'>
     				<label>Meeting Room<b style ='color: red;' class='stared'>*</b></label>
-					<select name='meetRoom[]' id='meetRoom' class='select2 form-control' multiple='multiple'  > $meetingroom.</select>
+					<select name='meetRoom[]' id='meetRoom' class='select2 form-control'>$meetingroom</select>
     				</div>";
 	
 	
@@ -1324,53 +1316,54 @@ $bcpath = "home/masters/appointment/addappointmentschedulehost";
 
 <link rel="stylesheet" href="styles/jquery-ui-1.8.13.custom.css" type="text/css" />
  <link rel="stylesheet" href="styles/jquery-ui-timepicker.css?v=0.2.2" type="text/css" />
-
-    <script type="text/javascript" src="scripts/jquery-1.5.1.min.js"></script>
-    <script type="text/javascript" src="scripts/jquery.ui.core.js"></script>
-    <script type="text/javascript" src="scripts/jquery.ui.timepicker.js?v=0.2.2"></script>
  
 
-<script type="text/javascript" src="scripts/chosen.jquery.js"></script>
-<link rel="stylesheet" href="styles/chosen.css" type="text/css" />
+<link rel="stylesheet" href="assets/css/appointment-schedule.css?v=1.0" type="text/css" />
+<?php $isEditMode = (strlen($schedule_id) > 0 && $_REQUEST['copy1'] != 'copy'); ?>
 
-  
-<div class="">
+<div class="vms-appt">
 <div class="content-body">
 
 <form name="addappointmentschedulehost" action="insertappointmentschedulehost.php" method="post" autocomplete="off">
-<div class="card">
-	<span class="Good-Afternoon-Mahe">
-  Visitor Management System
-</span>
-  <div class="Red-tab"><span class="Tab">
-  Appointments
-</span></div>
-<div class="Line-75"></div>
-<div class="Line-29"></div>
-		<div class="card-header">
-				<legend>Appointment Scheduler</legend>
+
+	<!-- ================= PAGE HEADER ================= -->
+	<div class="vms-page-head">
+		<div>
+			<h1 class="vms-page-title">Visitor Management System</h1>
+			<p class="vms-page-sub"><?php echo $isEditMode ? 'Update a visitor appointment' : 'Schedule a new visitor appointment'; ?></p>
+		</div>
+		<div class="vms-breadcrumb">
+			<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 2 11.5h3V21h5.5v-5.5h3V21H19v-9.5h3z"/></svg>
+			<span>Home</span>
+			<span class="vms-bc-sep">&rsaquo;</span>
+			<a href="appointment.php">Appointments</a>
+			<span class="vms-bc-sep">&rsaquo;</span>
+			<span class="vms-bc-current"><?php echo $isEditMode ? 'Edit Appointment' : 'New Appointment'; ?></span>
+		</div>
+	</div>
+
+	<div class="vms-card">
+
+	<!-- ================= SEARCH VISITOR + HOST ================= -->
+	<div class="vms-split">
+
+		<section class="vms-section">
+			<div class="vms-section-head">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+				<span>Search Visitor</span>
 			</div>
-			
-	<div class="card-border">
-			<div class="card-content collapse show">
-  				<div class="card-body card-body-add">
-					<div class="card-header leftmargin"><legend>Search Visitor With Mobile Number</legend></div>
-			 	
-			 	<div class="row">
-					<div class="col-md-3 form-group floating-label textfield-box textfield-labels typeahead" id="myAutoComplete1" ><?php if(strlen($schedule_id) > 0){?>
-						<label>Search Revisitor</label>
-					<input type=text name='visitorNameV' ID='visitorNameV' value=""  class="form-control srchbox" autocomplete='off' style="border-color:red"> 
-		        		<input type='hidden'  ID='visitorNameV_id' name='visitorNameV_id'  value='0' ">
+			<div class="vms-section-body">
+				<div class="row">
+					<div class="col-12 form-group floating-label textfield-box textfield-labels typeahead" id="myAutoComplete1"><?php if(strlen($schedule_id) > 0){?>
+						<label>Returning Visitor Mobile Number</label>
+						<input type=text name='visitorNameV' ID='visitorNameV' value="" class="form-control srchbox" autocomplete='off' placeholder="Enter 10-digit mobile number">
+						<input type='hidden' ID='visitorNameV_id' name='visitorNameV_id' value='0'>
 					<?php }else{?>
-						<label>Search Revisitor</label>
-						<input type=text name='visitorNameV' ID='visitorNameV' value=""  class="form-control " autocomplete='off' style="border-color:red"> 
-		        		<input type='hidden'  ID='visitorNameV_id' name='visitorNameV_id'  value='0'>
-						<?php }?>
+						<label>Returning Visitor Mobile Number</label>
+						<input type=text name='visitorNameV' ID='visitorNameV' value="" class="form-control " autocomplete='off' placeholder="Enter 10-digit mobile number">
+						<input type='hidden' ID='visitorNameV_id' name='visitorNameV_id' value='0'>
+					<?php }?>
 					</div>
-				
-					
-					<!--<b id="searchMsg" style="color:maroon">For&nbsp;revisitors,&nbsp;please&nbsp;use&nbsp;mobile&nbsp;no&nbsp;to&nbsp;search.</b>-->
-						
 					<input type="hidden" id="visitorName" name="visitorName" class="srchbox" value='<?php echo $visitorName?>'>
 					<script>
 
@@ -1588,9 +1581,6 @@ $bcpath = "home/masters/appointment/addappointmentschedulehost";
 						 				});
 
 					</script>
-					
-					<div class="col-md-3 mt-2 form-group floating-label textfield-box textfield-labels typeahead">
-					
 					<?php $query1="select mandatory,field_name from location_asso_access where location_id=? and section_id='1' order by order_id";
 					  	  //$results = mysql_query($query1) or die(mysql_error());
 					  	  $results = $conn->prepare($query1);
@@ -1607,12 +1597,9 @@ $bcpath = "home/masters/appointment/addappointmentschedulehost";
 //								<input type='checkbox' id='xemp' name='xemp' onclick='check();' value="0" style="display:none"/>&nbsp;<b id="xemp1" style="display:none">Ex-Employee</b>
 //
 //					<?php }?>
-			 
-			
-				</div>	
-				
-				<div class="row">
-				<div class="col form-group">
+				</div>
+				<p class="vms-hint">Details of a returning visitor are filled in automatically once you pick them from the list.</p>
+				<div class="vms-photo">
 				<?php if(strlen($uploadedphoto)>0){
 					if($_REQUEST['copy1']!='copy')
 					       {  
@@ -1628,11 +1615,16 @@ $bcpath = "home/masters/appointment/addappointmentschedulehost";
 				<?php }else{?>
 					<img  alt="visitor image" WIDTH="100" HEIGHT="100" border="1"  id="captureiframe" style="display:none">
 				<?php }?>
-				
-				
-				</div>	
 				</div>
-				</div>
+			</div>
+		</section>
+
+		<section class="vms-section">
+			<div class="vms-section-head">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+				<span>Host Details</span>
+			</div>
+			<div class="vms-section-body">
 				<?php 
 				
 				$hostquerry="select phone from users where user_id=? ";
@@ -1645,29 +1637,29 @@ $bcpath = "home/masters/appointment/addappointmentschedulehost";
 
 
 				?>
-				
-				<div class="card-header leftmargin"><legend>My Mobile Number</legend></div>	
-					
-					<div class="row">
-						<div class="col-md-3 form-group floating-label textfield-box textfield-labels typeahead" id="myAutoComplete1" >
-							<label> My Mobile Number <b style ='color: red;' class='stared'>*</b></label>
-							<input type=text name='host_no' ID='host_no' value="<?php echo $phone ?>" class="form-control srchbox" autocomplete='off' style="border-color:red">
-				
-						</div>
-    				</div>
-				
-				
-				</div>
-				</div>
-				
-		</div>	 
-				
-	<div class="card-border">
-
-				<div class="card-body card-body-add">
-					<div class="card-header leftmargin"><legend>Visitor Info</legend></h4>
+				<div class="row">
+					<div class="col-md-6 form-group vms-static-group">
+						<label>Host Name</label>
+						<div class="vms-static"><?php echo htmlspecialchars($_SESSION['userName']); ?></div>
 					</div>
-						<div class='row'>
+					<div class="col-md-6 form-group floating-label textfield-box textfield-labels">
+						<label>My Mobile Number <b style ='color: red;' class='stared'>*</b></label>
+						<input type=text name='host_no' ID='host_no' value="<?php echo $phone ?>" class="form-control srchbox" autocomplete='off'>
+					</div>
+				</div>
+			</div>
+		</section>
+
+	</div>
+
+	<!-- ================= VISITOR INFORMATION ================= -->
+	<section class="vms-section">
+		<div class="vms-section-head">
+			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+			<span>Visitor Information</span>
+		</div>
+		<div class="vms-section-body">
+			<div class='row'>
 					<?php
 						$query="select mandatory,field_name from location_asso_access where location_id=? and section_id='4'  order by order_id";
 						//$results = mysql_query($query) or die(mysql_error());
@@ -1772,18 +1764,18 @@ $bcpath = "home/masters/appointment/addappointmentschedulehost";
 							<?php }
 						}
 					?>
-					</div>
-				
-				</div>
-				</div>
-				
+			</div>
+		</div>
+	</section>
 
-	<div class="card-border">
-				<div class="card-body card-body-add">
-					<div class="card-header leftmargin"><legend>Company Info</legend>
-					</div>
-						
-						<div class='row'>
+	<!-- ================= COMPANY INFORMATION ================= -->
+	<section class="vms-section">
+		<div class="vms-section-head">
+			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h.01M15 7h.01M9 11h.01M15 11h.01M9 15h.01M15 15h.01M10 21v-3h4v3"/></svg>
+			<span>Company Information</span>
+		</div>
+		<div class="vms-section-body">
+			<div class='row'>
 					<?php
 			  			$query1="select mandatory,field_name from location_asso_access where location_id=? and section_id='5'  order by order_id ";
 						//$results = mysql_query($query1) or die(mysql_error());
@@ -1886,14 +1878,11 @@ $bcpath = "home/masters/appointment/addappointmentschedulehost";
 							</script>
 							<?php }
 						} ?>
-		        
-				</div>
-				</div>
+			</div>
+		</div>
+	</section>
 
-				</div>
-
-
-
+	<!-- ================= PROJECT DETAILS (only if configured) ================= -->
 <?php
 // Project Details
 
@@ -1908,14 +1897,13 @@ $numProjectRows = $resultsProject->rowCount();
 
 if($numProjectRows > 0) {
 ?>
-
-<div class="card-border" id="projectDetails">
-    <div class="card-body card-body-add">
-        <div class="card-header leftmargin">
-            <legend>Project Details</legend>
-        </div>
-
-        <div class="row">
+	<section class="vms-section" id="projectDetails">
+		<div class="vms-section-head">
+			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+			<span>Project Details</span>
+		</div>
+		<div class="vms-section-body">
+			<div class="row">
             <?php
             $checkval1 = "";
 						$k=0;
@@ -1976,10 +1964,9 @@ if($numProjectRows > 0) {
 						
 			}
             ?>
-        </div>
-    </div>
-</div>
-
+			</div>
+		</div>
+	</section>
 <?php
 }
 ?>
@@ -2020,143 +2007,85 @@ $(document).ready(function () {
 });
 </script>
 
+	<?php if($userGroup != "AT"){ ?>
+	<!-- ================= MEETING DETAILS ================= -->
+	<section class="vms-section">
+		<div class="vms-section-head">
+			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2.4.6 4 2.3 4 5.2"/></svg>
+			<span>Meeting Details</span>
+		</div>
+		<div class="vms-section-body">
+			<div class="row">
+			<?php
+				echo $purpose;
+				if($locationId==9999){
+					echo $department;
+				}
+				echo $meetingselect;
+			?>
+			</div>
+		</div>
+	</section>
+	<?php } ?>
 
+	<!-- ================= APPOINTMENT SCHEDULE ================= -->
+	<section class="vms-section">
+		<div class="vms-section-head">
+			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+			<span>Appointment Schedule</span>
+		</div>
+		<div class="vms-section-body">
+			<div class="vms-sched-grid">
 
-
-
-	<div class="card-border">
-				<div class="card-body card-body-add">
-					<div class="card-header leftmargin"><legend>Appointment Schedule</legend></div>
-						
-						<?php if($multiday==1){ ?>
-							
-						<div class="row">
-						<div class="col-md-3 form-group">
-						<input type="radio" name="singleday" id="singleday"  onclick="javascript:selectAppointmnetDay(this);" value="Y"/><label>&nbsp;Single Day&nbsp;&nbsp;</label>
-	                    <input type="radio" id="multiday" name="multiday" checked="checked" onclick="javascript:selectAppointmnetDay(this);" value=""/><label>&nbsp;Multiple Days</label>
-			            </div>
-						</div>
-						
-						
-						<div class="row" id="appointmentSingleDay" style="display: none">
-						<div class="col-md-3 form-group floating-label textfield-box textfield-labels" >
-						<label>Appointment Date<b style ='color: red;' class='stared'>*</b></label>
-						<input type="date" name="startdate"  id="startdate"  class="form-control" value="<?php echo htmlspecialchars($appointment_dateV) ?>" >
-			     		</div>
-						</div>
-						
-						<div class="row " id="appointmentMultiDay">
-						
-						<div class="col">
-						<div class="row">
-						<div class="col-md-3 form-group floating-label textfield-box textfield-labels" >
-						<label>From Date<b style ='color: red;' class='stared'>*</b></label>
-						<input type="date" name="startdateD"  id="startDateDD"class="form-control" value="<?php echo htmlspecialchars($fromdate) ?>" >
-						</div>
-						
-						<div class="col-md-3 form-group floating-label textfield-box textfield-labels" >
-						<label>To Date<b style ='color: red;' class='stared'>*</b></label>
-						<input type="date" name="todate"  id="todate"  class="form-control" value="<?php echo htmlspecialchars($todate) ?>" >
-						</div>
-						</div>
-						</div>
-						</div>
-						
-						
-
-						<?php }else{ ?>
-							
-						<div class="row">
-						<div class="col-md-6 form-group">
-						<input type="radio" name="singleday" id="singleday" checked="checked" onclick="javascript:selectAppointmnetDay(this);" value="Y"/><label>&nbsp;Single Day&nbsp;&nbsp;</label>
-	                    <input type="radio" id="multiday" name="multiday"  onclick="javascript:selectAppointmnetDay(this);" value=""/><label>&nbsp;Multiple Days</label>
-			            </div>
-						</div>
-						
-						<div class="row" id="appointmentSingleDay">
-						<div class="col-md-3 form-group floating-label textfield-box textfield-labels">
-						<label>Appointment Date<b style ='color: red;' class='stared'>*</b></label>
-						<input type="date" name="startdate"  id="startdate"  class="form-control" value="<?php echo htmlspecialchars($appointment_dateV) ?>" >
-			     		</div>
-						</div>
-						
-						<div class="row " id="appointmentMultiDay" style="display: none ">
-						
-						<div class="col">
-						<div class="row">
-						
-						
-						<div class="col-md-3 form-group floating-label textfield-box textfield-labels">
-						<label>From Date<b style ='color: red;' class='stared'>*</b></label>
-						<input type="date" name="startdateD"  id="startDateDD" class="form-control" value="<?php echo htmlspecialchars($fromdate) ?>" >
-						</div>
-						
-						<div class="col-md-3 form-group floating-label textfield-box textfield-labels">
-						<label>To Date<b style ='color: red;' class='stared'>*</b></label>
-						<input type="date" name="todate"  id="todate"  class="form-control" value="<?php echo htmlspecialchars($todate) ?>" >
-						</div>
-						</div>
-						</div>
-						</div>
-						
-						
-							<?php }?>
-
-					
-					<?php if($userGroup != "AT"){?>
-			    	
-					
-			    	<div class="col form-group">
-					<label>Appointment Time</label>
-					</div>
-					<div class="row">
-						<div class="col-md-3 form-group floating-label textfield-box textfield-labels">
-						<label>FROM<b style ='color: red;' class='stared'>*</b></label>
-						<input type="time" name="appointmentInTime" id="appointmentInTime" class="form-control"  value="<?php echo htmlspecialchars($appointment_in_time) ?>"  />
-						</div>
-						<div class="col-md-3 form-group floating-label textfield-box textfield-labels">
-						<label>TO<b style ='color: red;' class='stared'>*</b></label>
-						<input type="time"  class="form-control" name="appointmentOutTime" id="appointmentOutTime" value="<?php echo htmlspecialchars($appointment_out_time) ?>"  />
-						</div>
-						<?php //if($locationId==50){?>
-<!-- 						<div class="col-md-3 form-group " > -->
-<!--				        <button type="button" onclick="keyupFunction();"  class="btn btn-red"> Check Available Meeting Room</button>
-<!-- 						</div> -->
-						<?php //}?>
-					</div>
-					
-					
-					
-					<div>
-			    	 <?php
-
-									echo $purpose;
-						if($locationId==56 || $locationId==64){
-									echo $floorVisit;
-						}
-						if($locationId==9999){
-									echo $department;
-						}
-						echo $meetingselect;
-									
-									}
-					?>
-					
-			    	
-					<?php if($locationId==56 || $locationId==64){ ?>
-     			    	<div class="row" id="visPass"> 
-                             <div class='col-lg-9 mt-2 form-group textfield-labels'> 
-            					<input type='checkbox' id='passEmp' name='passEmp'  onclick='check();' value= <?php echo $passEmp;?> />&nbsp;
-            					<label style = 'font-size :18px;' id="passEmp1"><b>I confirm that visitors will not perform any work on visitor pass.</b></label>
-         					</div> 
-     					</div> 
- 					<?php } ?>
-
-			    	</div>
-			    	</div>
+				<div class="vms-day-toggle">
+					<label class="vms-radio"><input type="radio" name="singleday" id="singleday" <?php if($multiday!=1){ echo 'checked="checked"'; } ?> onclick="javascript:selectAppointmnetDay(this);" value="Y"/><span>Single Day</span></label>
+					<label class="vms-radio"><input type="radio" id="multiday" name="multiday" <?php if($multiday==1){ echo 'checked="checked"'; } ?> onclick="javascript:selectAppointmnetDay(this);" value=""/><span>Multiple Days</span></label>
 				</div>
 
-				
+				<div class="vms-date-group" id="appointmentSingleDay" <?php if($multiday==1){ echo 'style="display: none"'; } ?>>
+					<div class="form-group floating-label textfield-box textfield-labels">
+						<label>Appointment Date<b style ='color: red;' class='stared'>*</b></label>
+						<input type="date" name="startdate" id="startdate" class="form-control" value="<?php echo htmlspecialchars($appointment_dateV) ?>" >
+					</div>
+				</div>
+
+				<div class="vms-date-group vms-date-group-2" id="appointmentMultiDay" <?php if($multiday!=1){ echo 'style="display: none"'; } ?>>
+					<div class="form-group floating-label textfield-box textfield-labels">
+						<label>From Date<b style ='color: red;' class='stared'>*</b></label>
+						<input type="date" name="startdateD" id="startDateDD" class="form-control" value="<?php echo htmlspecialchars($fromdate) ?>" >
+					</div>
+					<div class="form-group floating-label textfield-box textfield-labels">
+						<label>To Date<b style ='color: red;' class='stared'>*</b></label>
+						<input type="date" name="todate" id="todate" class="form-control" value="<?php echo htmlspecialchars($todate) ?>" >
+					</div>
+				</div>
+
+				<?php if($userGroup != "AT"){ ?>
+				<div class="vms-time-group form-group floating-label textfield-box textfield-labels">
+					<label>In Time<b style ='color: red;' class='stared'>*</b></label>
+					<input type="time" name="appointmentInTime" id="appointmentInTime" class="form-control" value="<?php echo htmlspecialchars($appointment_in_time) ?>" />
+				</div>
+				<div class="vms-time-group form-group floating-label textfield-box textfield-labels">
+					<label>Out Time<b style ='color: red;' class='stared'>*</b></label>
+					<input type="time" name="appointmentOutTime" id="appointmentOutTime" class="form-control" value="<?php echo htmlspecialchars($appointment_out_time) ?>" />
+				</div>
+				<?php
+					if($locationId==56 || $locationId==64){
+						echo $floorVisit;
+					}
+				} ?>
+			</div>
+
+			<?php if($locationId==56 || $locationId==64){ ?>
+			<div class="vms-check" id="visPass">
+				<input type='checkbox' id='passEmp' name='passEmp' onclick='check();' value= <?php echo $passEmp;?> />
+				<label for="passEmp" id="passEmp1">I confirm that visitors will not perform any work on visitor pass.</label>
+			</div>
+			<?php } ?>
+		</div>
+	</section>
+
+	<!-- ================= OTHER DETAILS (only if configured) ================= -->
 				<?php
 				$query1="select mandatory,field_name from location_asso_access where location_id=? and section_id='7' order by order_id";
 						//$results = mysql_query($query1) or die(mysql_error());
@@ -2167,14 +2096,13 @@ $(document).ready(function () {
 						$num_rows1 = $results->rowCount();
 						if($num_rows1>0){
 				 ?>				 
-				
-
-	<div class="card-border">
-				<div class="card-body card-body-add">
-					<div class="card-header leftmargin"><legend>Other Details</legend></div>
-					<div class='row'>
-					
-		
+	<section class="vms-section vms-other">
+		<div class="vms-section-head">
+			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>
+			<span>Other Details</span>
+		</div>
+		<div class="vms-section-body">
+			<div class='row'>
 	<?php
 
 									$laptop.="<div class='col-lg-4 form-group floating-label textfield-box textfield-labels'>
@@ -2267,8 +2195,11 @@ $(document).ready(function () {
 						}
 
 				?>
-				<?php }?>
-				
+			</div>
+		</div>
+	</section>
+	<?php }?>
+
 					<?php if($locationId == 29) { ?>
 <!-- 				<div id="aadharCard"  style="display: none "> -->
 				<div id="aadharCard" style="display: none " 
@@ -2282,30 +2213,26 @@ $(document).ready(function () {
 								</script>
 		       <!-- 	</div> -->
 		       	<?php } ?>
-				</div>
-				
-				</div>
-				</div>
-				</div>
-				</div>
+
+	<!-- ================= ACTIONS ================= -->
+	<div class="vms-actions">
+		<p class="vms-note">
+			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+			<span>Note: Visitor should carry valid Identity Proof and must be shown to pass section on demand.</span>
+		</p>
+		<div class="vms-actions-btns">
+			<a class="vms-btn vms-btn-outline" href="appointment.php">Cancel</a>
+			<button type="submit" onclick="javascript:enableall();" style="display:none" class="btn btn-danger">edit</button>
+			<button type="button" id="check_in" onclick="return formSubmit();" class="btn btn-red vms-btn vms-btn-primary">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4"/></svg>
+				<span><?php echo $isEditMode ? 'Update Appointment' : 'Schedule Appointment'; ?></span>
+			</button>
+		</div>
 	</div>
-		
-		<div class="row">
-        		<div class="col-md-6 form-group">
-        		<label>Note: Visitor should carry valid Identity Proof and must be shown to pass section on demand.</label>
-        		</div>
-        		<div class="col-md-6 form-group">
-        		<button type="button" id="check_in" onclick="return formSubmit();" style="float: right;" class="btn btn-red">SAVE</button>
-        		<button type="submit" onclick="javascript:enableall();" style="display:none" class="btn btn-danger">edit</button>
-         		<a class="btn btn-red" href="appointment.php" style="float: right;margin-right: 10px;border: 1px solid #e31837;color: #e31837;background-color: transparent !important;">Cancel</a> 
-     	 		</div>
-     	 		
-     			</div>		
-</div>
 
-<div class="sysform">
-		 
+	</div><!-- /.vms-card -->
 
+	<div class="sysform">
 		<input type="hidden"  name="clientId" id="clientId" value=0 />
 		<input type="hidden"  name="deptDATA" id="deptDATA" value=0 />
 		<input type="hidden"  name="breakfast1" id="breakfast1" value=0 />
@@ -2330,9 +2257,18 @@ $(document).ready(function () {
 		<input type="hidden"  name="baggegetcheck1" id="baggegetcheck1" value=0 />
 		<input type="hidden"  name="depositetcheck1" id="depositetcheck1" value=0 />
 		<input type="hidden"  name="aadharnumber1" id="aadharnumber1" value=0 />
+	</div>
+
 </form>
+</div><!-- /.content-body -->
+</div><!-- /.vms-appt -->
+
+<!-- The original page closed these three wrappers opened in navigation.php
+     (.content-wrapper, .app-content, .todaySectionBg) here; kept so footer.php lands in the same place. -->
 </div>
 </div>
+</div>
+
 
 
 <script>
@@ -2665,9 +2601,9 @@ function selectAppointmnetDay(temp)
 		document.getElementById("startDateDD").value = "";
 		document.getElementById("todate").value = "";
 
-		document.getElementById("appointmentSingleDay").style.display='inline';
+		document.getElementById("appointmentSingleDay").style.display='';
 		document.getElementById("appointmentMultiDay").style.display='none';
-		document.getElementById("aadharCard").style.display='none';
+		if(document.getElementById("aadharCard")){ document.getElementById("aadharCard").style.display='none'; }
 		if(appointment_dateV=="")
 		{ 
 			document.getElementById("startdate").value = currentDate;
@@ -2687,7 +2623,7 @@ function selectAppointmnetDay(temp)
 		document.getElementById("singleday").checked = false;
 		document.getElementById("multiday").value = 'Y';
 		document.getElementById("singleday").value = 'N';
-		document.getElementById("appointmentMultiDay").style.display='inline';
+		document.getElementById("appointmentMultiDay").style.display='';
 		document.getElementById("appointmentSingleDay").style.display='none';
 
 		if(location_id ==29){
@@ -3207,10 +3143,44 @@ function editData(){
 
 
 
+// Reinitialize Select2 for all select elements after DOM is ready
+$(document).ready(function() {
+	// Debug logging
+	console.log('Document ready, initializing Select2');
+	console.log('jQuery version:', $.fn.jquery);
+	console.log('Select2 available:', typeof $.fn.select2);
+	console.log('Number of select2 elements:', $('.select2').length);
+	
+	// Initialize Select2 for all elements with select2 class
+	try {
+		$('.select2').select2({
+			dropdownAutoWidth: true,
+			width: '100%',
+			allowClear: true
+		});
+		console.log('All Select2 elements initialized successfully');
+	} catch(e) {
+		console.error('Error initializing Select2:', e);
+	}
+	
+	// Special handling for multi-select meeting room dropdown
+	try {
+		if ($('#meetRoom').length) {
+			$('#meetRoom').select2({
+				dropdownAutoWidth: true,
+				width: '100%',
+				placeholder: 'Select Meeting Room',
+				allowClear: true
+			});
+			console.log('Meeting room dropdown initialized');
+		}
+	} catch(e) {
+		console.error('Error initializing meeting room:', e);
+	}
+});
+
 </script>
 
 
 
-<?php 
-$conn= null;
-include("footer.php"); ?>
+
