@@ -1,0 +1,960 @@
+/* =====================================================================
+   Appointment Scheduler - redesigned layout
+   Loaded only by appointmentschedulehost.php. Layout rules are scoped
+   to .vms-appt so no other page is affected.
+   ===================================================================== */
+
+/* ---------- page canvas ---------- */
+body {
+  background: #f4f5f7 !important;
+}
+
+@media (min-width: 816px) {
+  .todaySectionBg {
+    margin-top: 64px !important;
+  }
+  html body .content .content-wrapper {
+    padding: 24px 32px 40px !important;
+  }
+}
+@media (max-width: 815px) {
+  html body .content .content-wrapper {
+    padding: 70px 12px 32px !important;
+  }
+}
+
+.vms-appt {
+  font-family: "Saira-Regular", "Segoe UI", Arial, sans-serif;
+  color: #1f2328;
+}
+
+/* ---------- page header ---------- */
+.vms-page-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.vms-page-title {
+  font-family: "Saira-Bold", "Saira-Regular", sans-serif;
+  font-size: 26px;
+  line-height: 1.2;
+  margin: 0;
+  color: #111;
+}
+.vms-page-sub {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: #4b5563;
+}
+.vms-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #e9ebef;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-size: 13px;
+  color: #4b5563;
+}
+.vms-breadcrumb svg {
+  width: 15px;
+  height: 15px;
+  color: #1f2328;
+}
+.vms-breadcrumb a {
+  color: #4b5563;
+  text-decoration: none;
+}
+.vms-breadcrumb a:hover {
+  color: #e31837;
+}
+.vms-bc-sep {
+  color: #9ca3af;
+}
+.vms-bc-current {
+  color: #111;
+  font-weight: 600;
+}
+
+/* ---------- card + sections ---------- */
+.vms-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 16px 16px 4px;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.06);
+}
+.vms-section {
+  margin-bottom: 18px;
+}
+.vms-section-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f1f3f6;
+  border-radius: 6px;
+  padding: 9px 14px;
+  margin-bottom: 14px;
+  font-family: "Saira-Bold", "Saira-Regular", sans-serif;
+  font-size: 15px;
+  color: #111;
+}
+.vms-section-head svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.vms-section-body {
+  padding: 0 4px;
+}
+
+.vms-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-bottom: 18px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #eef0f3;
+}
+.vms-split > .vms-section {
+  margin-bottom: 0;
+}
+@media (min-width: 992px) {
+  .vms-split {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .vms-split > .vms-section + .vms-section {
+    border-left: 1px solid #eef0f3;
+    padding-left: 24px;
+  }
+}
+
+.vms-appt .vms-section-body .row {
+  margin-left: -8px;
+  margin-right: -8px;
+}
+.vms-appt .vms-section-body .row > [class*="col-"] {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+.vms-appt .form-group {
+  margin-bottom: 14px;
+  position: relative;
+}
+
+/* ---------- labels: static above the field (replaces floating labels) ---------- */
+.vms-appt .floating-label label,
+.vms-appt .floating-label.textfield-box label,
+.vms-appt .floating-label.textfield-box.has-value label,
+.vms-appt .floating-label.textfield-box.is-focused label,
+.vms-appt .floating-label.is-focused label,
+.vms-appt .vms-static-group > label {
+  position: static !important;
+  transform: none !important;
+  top: auto !important;
+  left: auto !important;
+  background: none !important;
+  padding: 0 !important;
+  margin: 0 0 6px !important;
+  font-size: 13px !important;
+  line-height: 1.3 !important;
+  font-weight: 600;
+  color: #1f2328 !important;
+  display: block;
+  z-index: auto;
+}
+.vms-appt label b.stared {
+  color: #e31837 !important;
+  margin-left: 2px;
+}
+
+/* ---------- inputs ---------- */
+.vms-appt input.form-control,
+.vms-appt select.form-control,
+.vms-appt .textfield-box .form-control,
+.vms-appt .floating-label.textfield-box .form-control {
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #d6d9de;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #1f2328;
+  background-color: #fff;
+  box-shadow: none;
+}
+.vms-appt select.form-control {
+  padding-right: 36px;
+}
+.vms-appt select[multiple].form-control {
+  height: auto;
+  min-height: 42px;
+  padding: 6px 12px;
+}
+.vms-appt input.form-control::placeholder {
+  color: #9aa1ab;
+}
+.vms-appt input.form-control:hover,
+.vms-appt select.form-control:hover {
+  border-color: #a7a9ac;
+}
+.vms-appt input.form-control:focus,
+.vms-appt select.form-control:focus {
+  border-color: #e31837;
+  box-shadow: 0 0 0 3px rgba(227, 24, 55, 0.12);
+  outline: 0;
+}
+.vms-appt input.form-control[readonly],
+.vms-appt select.form-control:disabled {
+  background-color: #f7f8fa;
+}
+
+.vms-static {
+  height: 42px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  background: #f7f8fa;
+  font-size: 14px;
+  color: #374151;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* icons inside text inputs (matched by field id) */
+.vms-appt #firstname,
+.vms-appt #middlename,
+.vms-appt #lastname,
+.vms-appt #searchData,
+.vms-appt #searchHost,
+.vms-appt #visitorNameV,
+.vms-appt #host_no,
+.vms-appt #mobile,
+.vms-appt #phoneC,
+.vms-appt #searchPhone,
+.vms-appt #jobtitle,
+.vms-appt #project_name,
+.vms-appt #requesting_department,
+.vms-appt #project_area,
+.vms-appt #address1,
+.vms-appt #address2,
+.vms-appt #address1C,
+.vms-appt #address2C,
+.vms-appt #zipcode,
+.vms-appt #zipcodeC,
+.vms-appt #city,
+.vms-appt #cityC,
+.vms-appt #clientnameV,
+.vms-appt #searchCompany,
+.vms-appt #email,
+.vms-appt #emailC,
+.vms-appt #website,
+.vms-appt #passport,
+.vms-appt #aadharnumber,
+.vms-appt #laptop,
+.vms-appt #pendrive,
+.vms-appt #phonecam,
+.vms-appt #cd,
+.vms-appt #others,
+.vms-appt #baggegetoke,
+.vms-appt #depositeta,
+.vms-appt #vehicle,
+.vms-appt #tools {
+  padding-left: 38px !important;
+  background-repeat: no-repeat;
+  background-position: 12px 50%;
+  background-size: 16px 16px;
+}
+.vms-appt #firstname,
+.vms-appt #middlename,
+.vms-appt #lastname,
+.vms-appt #searchData,
+.vms-appt #searchHost {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c0-4 4-6 8-6s8 2 8 6'/%3E%3C/svg%3E");
+}
+.vms-appt #visitorNameV,
+.vms-appt #host_no,
+.vms-appt #mobile,
+.vms-appt #phoneC,
+.vms-appt #searchPhone {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z'/%3E%3C/svg%3E");
+}
+.vms-appt #jobtitle,
+.vms-appt #project_name,
+.vms-appt #requesting_department,
+.vms-appt #project_area {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='7' width='20' height='14' rx='2'/%3E%3Cpath d='M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2'/%3E%3C/svg%3E");
+}
+.vms-appt #address1,
+.vms-appt #address2,
+.vms-appt #address1C,
+.vms-appt #address2C,
+.vms-appt #zipcode,
+.vms-appt #zipcodeC {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z'/%3E%3Ccircle cx='12' cy='10' r='2.5'/%3E%3C/svg%3E");
+}
+.vms-appt #city,
+.vms-appt #cityC,
+.vms-appt #clientnameV,
+.vms-appt #searchCompany {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='3' width='16' height='18' rx='1'/%3E%3Cpath d='M9 7h.01M15 7h.01M9 11h.01M15 11h.01M9 15h.01M15 15h.01M10 21v-3h4v3'/%3E%3C/svg%3E");
+}
+.vms-appt #email,
+.vms-appt #emailC {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='4' width='20' height='16' rx='2'/%3E%3Cpath d='m2 6 10 7 10-7'/%3E%3C/svg%3E");
+}
+.vms-appt #website {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20'/%3E%3C/svg%3E");
+}
+.vms-appt #passport,
+.vms-appt #aadharnumber {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='2'/%3E%3Ccircle cx='9' cy='11' r='2.5'/%3E%3Cpath d='M14 10h4M14 14h4M6 17c.5-1.5 1.7-2.3 3-2.3s2.5.8 3 2.3'/%3E%3C/svg%3E");
+}
+.vms-appt #laptop {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='4' width='16' height='11' rx='1'/%3E%3Cpath d='M2 19h20'/%3E%3C/svg%3E");
+}
+.vms-appt #pendrive {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='8' y='2' width='8' height='6'/%3E%3Crect x='6' y='8' width='12' height='14' rx='2'/%3E%3C/svg%3E");
+}
+.vms-appt #phonecam {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='6' y='2' width='12' height='20' rx='2'/%3E%3Cpath d='M11 18h2'/%3E%3C/svg%3E");
+}
+.vms-appt #cd {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3C/svg%3E");
+}
+.vms-appt #others {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 2v6h6M8 13h8M8 17h6'/%3E%3C/svg%3E");
+}
+.vms-appt #baggegetoke {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z'/%3E%3Cpath d='M13 7v10'/%3E%3C/svg%3E");
+}
+.vms-appt #depositeta {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='5' rx='1'/%3E%3Cpath d='M5 9v11h14V9M10 13h4'/%3E%3C/svg%3E");
+}
+.vms-appt #vehicle {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 16v-4l2-5h14l2 5v4H3z'/%3E%3Ccircle cx='7.5' cy='17' r='2'/%3E%3Ccircle cx='16.5' cy='17' r='2'/%3E%3C/svg%3E");
+}
+.vms-appt #tools {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.8-.7-.7-2.8z'/%3E%3C/svg%3E");
+}
+
+/* typeahead (returning visitor / company / project search) */
+.vms-appt .twitter-typeahead {
+  display: block !important;
+  width: 100%;
+}
+.vms-appt .tt-menu {
+  width: 100%;
+  margin-top: 4px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  z-index: 50;
+  padding: 4px 0;
+}
+.vms-appt .tt-suggestion {
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.vms-appt .tt-suggestion:hover,
+.vms-appt .tt-suggestion.tt-cursor {
+  background: #f6eced;
+}
+.vms-appt .empty-message {
+  padding: 8px 12px;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+/* LiveValidation messages */
+.vms-appt .LV_validation_message {
+  display: block;
+  font-size: 12px;
+  margin-top: 4px;
+}
+.vms-appt .LV_invalid_field,
+.vms-appt input.LV_invalid_field:focus {
+  border-color: #e31837 !important;
+}
+
+/* select2 */
+.vms-appt .select2-container {
+  width: 100% !important;
+}
+.vms-appt .select2-container .select2-selection--single,
+.vms-appt .select2-container--default .select2-selection--single {
+  height: 42px !important;
+  border-radius: 6px !important;
+  border-color: #d6d9de !important;
+}
+.vms-appt
+  .select2-container
+  .select2-selection--single
+  .select2-selection__rendered {
+  padding: 0 36px 0 12px !important;
+  line-height: 40px !important;
+  font-size: 14px;
+  color: #1f2328;
+}
+.vms-appt
+  .select2-container--default
+  .select2-selection--single
+  .select2-selection__arrow {
+  top: 8px !important;
+  right: 10px !important;
+}
+.vms-appt
+  .select2-container--default
+  .select2-selection--single
+  .select2-selection__arrow
+  b {
+  border-color: #4b5563 !important;
+}
+.vms-appt .select2-container--default .select2-selection--multiple {
+  min-height: 42px;
+  height: auto !important;
+  border-radius: 6px !important;
+  border-color: #d6d9de !important;
+}
+.vms-appt
+  .select2-container--default
+  .select2-selection--multiple
+  .select2-selection__choice {
+  margin-top: 7px !important;
+  border-radius: 4px;
+  background: #f6eced;
+  border-color: #f1c9cf;
+  color: #7a1020;
+}
+.vms-appt .select2-container--focus .select2-selection,
+.vms-appt .select2-container--open .select2-selection {
+  border-color: #e31837 !important;
+}
+
+/* ---------- search visitor panel ---------- */
+.vms-hint {
+  font-size: 12px;
+  color: #6b7280;
+  margin: -6px 0 10px;
+}
+.vms-photo img {
+  border-radius: 6px;
+  border: 1px solid #e5e7eb !important;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+
+/* ---------- schedule row ---------- */
+.vms-sched-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+.vms-sched-grid .form-group {
+  margin-bottom: 0;
+}
+.vms-day-toggle {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  height: 42px;
+  margin-top: 23px;
+  flex: 0 0 auto;
+}
+.vms-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  cursor: pointer;
+  font-size: 14px;
+  color: #1f2328;
+}
+.vms-radio input[type="radio"] {
+  margin: 0;
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.vms-date-group {
+  display: flex;
+  gap: 16px;
+  flex: 1 1 190px;
+}
+.vms-date-group-2 {
+  flex: 2 1 380px;
+}
+.vms-date-group > .form-group {
+  flex: 1 1 0;
+  min-width: 160px;
+}
+.vms-time-group {
+  flex: 1 1 160px;
+}
+.vms-sched-grid > [class*="col-"] {
+  flex: 1 1 220px;
+  max-width: none;
+  padding: 0;
+}
+@media (max-width: 575px) {
+  .vms-date-group {
+    flex-direction: column;
+  }
+}
+
+.vms-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #fff7f8;
+  border: 1px solid #f5c2ca;
+  border-radius: 6px;
+  padding: 12px 14px;
+}
+.vms-check input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  flex: none;
+  accent-color: #e31837;
+}
+.vms-check label {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f2328;
+  cursor: pointer;
+}
+
+/* ---------- other details: 4 per row on wide screens ---------- */
+@media (min-width: 1200px) {
+  .vms-other .row > .col-lg-4,
+  .vms-other .row > .col-md-4 {
+    flex: 0 0 25%;
+    max-width: 25%;
+  }
+}
+
+/* ---------- actions ---------- */
+.vms-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  border-top: 1px solid #eef0f3;
+  padding: 14px 4px 12px;
+}
+.vms-note {
+  margin: 0;
+  font-size: 13px;
+  color: #4b5563;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.vms-note svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: #6b7280;
+}
+.vms-actions-btns {
+  display: flex;
+  gap: 12px;
+  margin-left: auto;
+}
+.vms-appt .vms-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: none;
+}
+.vms-appt .vms-btn svg {
+  width: 16px;
+  height: 16px;
+}
+.vms-appt .vms-btn-outline {
+  border: 1px solid #d6d9de;
+  color: #1f2328;
+  background: #fff;
+}
+.vms-appt .vms-btn-outline:hover {
+  border-color: #1f2328;
+  color: #111;
+}
+.vms-appt .btn-red.vms-btn-primary {
+  color: #fff;
+  font-size: 14px;
+  line-height: 1;
+}
+.vms-appt .btn-red.vms-btn-primary:hover {
+  background-color: #c8102e !important;
+  border-color: #c8102e !important;
+}
+@media (max-width: 575px) {
+  .vms-actions-btns {
+    width: 100%;
+  }
+  .vms-actions-btns .vms-btn {
+    flex: 1;
+  }
+}
+
+/* =====================================================================
+   Appointments list page (appointment.php) - .vms-list
+   ===================================================================== */
+.vms-list .vms-section-body .row {
+  margin-left: -8px;
+  margin-right: -8px;
+}
+
+.vms-filter-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  border-top: 1px solid #eef0f3;
+  padding-top: 14px;
+  margin-top: 2px;
+}
+.vms-filter-hint {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #e31837;
+}
+.vms-appt .btn-red.vms-btn-outline {
+  background-color: #fff !important;
+  border: 1px solid #d6d9de !important;
+  color: #1f2328;
+  font-size: 14px;
+  line-height: 1;
+}
+.vms-appt .btn-red.vms-btn-outline:hover {
+  border-color: #1f2328 !important;
+  color: #111;
+}
+
+.vms-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 18px;
+  background: #fff7f8;
+  border: 1px solid #f5c2ca;
+  border-radius: 6px;
+  padding: 12px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #b3122c;
+}
+.vms-notice svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  margin-top: 1px;
+}
+
+.vms-toolbar {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 8px 10px 8px 14px;
+}
+.vms-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.vms-add-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Saira-Regular", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #4b5563;
+}
+.vms-add-hint img {
+  width: 18px;
+}
+.vms-toolbar .vms-btn {
+  height: 38px;
+}
+
+/* data table */
+.vms-table-wrap {
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.vms-list .dataTables_wrapper {
+  padding: 0;
+}
+.vms-list table.dataTable,
+.vms-list .dataTables_scrollHeadInner table {
+  margin: 0 !important;
+  border-collapse: collapse !important;
+}
+.vms-list table.dataTable thead th,
+.vms-list .dataTables_scrollHead thead th {
+  background: #f1f3f6;
+  color: #1f2328 !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  white-space: nowrap;
+  border-bottom: 1px solid #e5e7eb !important;
+  padding: 12px 16px !important;
+}
+.vms-list table.dataTable tbody td {
+  font-size: 14px;
+  color: #1f2328;
+  vertical-align: middle;
+  border-bottom: 1px solid #eef0f3;
+}
+.vms-list table.dataTable tbody tr:hover td {
+  background: #fafbfc;
+}
+.vms-list table.dataTable tbody .btn-red {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 32px;
+  white-space: nowrap;
+}
+.vms-list table.dataTable a.check,
+.vms-list table.dataTable a.print_badge,
+.vms-list table.dataTable a.view_record {
+  color: #e31837;
+  font-weight: 600;
+  cursor: pointer;
+}
+.vms-list .dataTables_paginate {
+  padding: 12px 0 0 !important;
+}
+.vms-list .pagination .page-link {
+  border-radius: 6px;
+  margin: 0 2px;
+  border-color: #d6d9de;
+}
+.vms-list .dataTables_processing {
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* status legend */
+.vms-legend {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+  padding: 14px 4px 10px;
+  font-size: 13px;
+  color: #4b5563;
+}
+.vms-legend .note {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1f2328;
+}
+.vms-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.vms-legend-item img {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+}
+
+/* modals (Add Visitor / Check Out Time) */
+.vms-list .modal-content {
+  border: 0;
+  border-radius: 8px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+}
+.vms-list .modal-header {
+  border-bottom: 1px solid #eef0f3;
+  padding: 14px 20px;
+  align-items: center;
+}
+.vms-list .modal-header legend {
+  margin: 0;
+  font-family: "Saira-Bold", sans-serif;
+  font-size: 18px;
+}
+.vms-list .modal-body-addvisitor {
+  padding: 16px 20px;
+}
+.vms-list .modal-footer {
+  border-top: 1px solid #eef0f3;
+  padding: 12px 20px;
+}
+.vms-list .modal .card {
+  box-shadow: none !important;
+  padding: 0;
+}
+.vms-list .modal .card-border {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.vms-list .modal .Main {
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 12px 8px 0;
+  margin: 12px 0 0 !important;
+}
+
+/* =====================================================================
+   Location selection page (index_location.php) - .vms-loc
+   ===================================================================== */
+.vms-loc {
+  display: flex;
+  justify-content: center;
+  padding: 32px 0 48px;
+}
+.vms-loc > form {
+  width: 100%;
+  max-width: 520px;
+}
+.vms-loc .vms-loc-card {
+  padding: 32px 32px 28px;
+  text-align: center;
+}
+.vms-loc-title {
+  font-family: "Saira-Bold", "Saira-Regular", sans-serif;
+  font-size: 26px;
+  line-height: 1.25;
+  color: #d32f2f;
+  margin: 0 0 22px;
+}
+.vms-info {
+  background: #eef4ff;
+  border: 1px solid #c9dafc;
+  border-radius: 6px;
+  padding: 12px 14px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1d4ed8;
+  text-align: left;
+}
+.vms-loc-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: left;
+}
+.vms-loc .vms-loc-field {
+  margin: 0;
+}
+.vms-appt .vms-btn.vms-btn-block {
+  width: 100%;
+  height: 44px;
+  margin: 0;
+}
+.vms-or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #6b7280;
+  font-size: 13px;
+  font-weight: 600;
+}
+.vms-or::before,
+.vms-or::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #e5e7eb;
+}
+
+/* ---------- notice beside the page title (appointment.php) ---------- */
+.vms-page-head > .vms-notice {
+  margin: 0;
+  flex: 0 1 620px;
+  font-size: 13px;
+  padding: 10px 14px;
+}
+@media (max-width: 991px) {
+  .vms-page-head > .vms-notice {
+    flex-basis: 100%;
+  }
+}
+
+/* =====================================================================
+   Location buttons page (index5.php) - .vms-loc-wide
+   ===================================================================== */
+.vms-loc-wide > form {
+  max-width: 100%;
+}
+.vms-loc-sub {
+  margin: -8px 0 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f2328;
+}
+.vms-loc .errorMsg {
+  color: #e31837;
+  font-size: 13px;
+  font-weight: 600;
+  margin: -8px 0 14px;
+}
+.vms-loc .errorMsg:empty {
+  display: none;
+}
+.vms-loc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 12px;
+}
+.vms-appt input.vms-loc-btn {
+  width: auto;
+  /* height: 52px; */
+  /* margin: 10px; */
+  /* padding: 0 10px; */
+  border-radius: 6px;
+  cursor: pointer;
+  background-color: #fff !important;
+  border: 1px solid #d6d9de !important;
+  color: #e31837;
+  font-family: "Saira-Bold", "Saira-Regular", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+.vms-appt input.vms-loc-btn:hover,
+.vms-appt input.vms-loc-btn:focus {
+  background-color: #e31837 !important;
+  border-color: #e31837 !important;
+  color: #fff;
+  outline: 0;
+}
