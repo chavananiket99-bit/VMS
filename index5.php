@@ -46,102 +46,33 @@ table {
 
 				</script>
 
+<link rel="stylesheet" href="assets/css/appointment-schedule.css?v=1.3" type="text/css" />
+
+<div class="vms-appt vms-loc vms-loc-wide">
 <form name="BasicForm" id="BasicForm" class="form" action="setlocation.php" method="GET">
-<div class="card text-center ">
+	<div class="vms-card vms-loc-card">
+		<h1 class="vms-loc-title">Welcome to the VMS System</h1>
 
-		<table align="center" border="0" cellspacing="0" cellpadding="0">
-	
-		<tr>
-			<td align="center">	
-					
-					<div> 
+		<div style="border:1px solid #fffff; background-color: #EEEEEE; width: 100%; padding: 5px; color:red; display: none; font-weight: bold; font-size: 12px; margin-bottom: 14px;" id="errbdy"></div>
+		<div class="errorMsg"><?php echo $errmsg; ?></div>
 
-							 			<table width="100%" border="0" cellspacing="5" cellpadding="0">
-								<tr><td align="center"><div style="border:1px solid #fffff; background-color: #EEEEEE; width: 690px; padding: 5px; color:red; display: none; font-weight: bold; font-size: 12px;" id="errbdy"></div><br></td></tr>
-								<tr>
-									<td  width="100%"
-										align="center">
-									<div  class="errorMsg" ><?php echo $errmsg; ?><br></div>
-									<div style="border: 1px solid #e31837;width: 690px;background-color: #ffffff;">
-											
-										<div class="searchbarl" ><b>Welcome to the VMS System</b></div>
-									<br>
+		<p class="vms-loc-sub">Please Select Your Location</p>
 
-									<table style="text-align: left;" border="0" width="100%" cellspacing=0 cellpadding=0>
-									
-									<tr>
-									<td align=center>
-									<table  border="0" width="100%" cellspacing=6 cellpadding=0>
-										<tr>
-											<td align="center" style="font-size:14px;" colspan="5" class="plsq"><b>Please Select Your Location</b><br><br></td>
-											
-
-										</tr>
-										<tr>
-										<?php $counter=0; 
-										while($row = $results->fetch()) {
-											$counter++;
-											?>
-											<?php if($counter < 6)
-											{?>
-												<td align="left" >
-													&nbsp;&nbsp;&nbsp;&nbsp;
-													<input type="button" class="buttonstyle btn-red" id="location1" name="<?php echo $row['location_id'] ?>" onClick="myFunction(<?php echo $row['location_id'] ?>)" value="<?php echo $row['location_code']?>">
-												</td>															
-											<?php } else{ ?>
-											</tr>
-											<tr>
-												<td colspan="5">&nbsp;</td>
-											</tr>
-											<tr>
-												<td align="left" >
-													&nbsp;&nbsp;&nbsp;&nbsp;
-													<input type="button"   class="buttonstyle btn-red"  id="location2" name="<?php echo $row['location_id']?>" onClick="myFunction(<?php echo $row['location_id'] ?>)" value="<?php echo $row['location_code']?>">
-												</td>
-											<?php 
-												$counter=1;}
-											?>
-										
-										<?php }?>
-										<tr>
-											<td colspan="5">&nbsp;</td>
-										</tr>
-									</table>
-									</td></tr>
-									</table>
-									</div>
-									</td>
-								</tr>
-								
-								
-							</table>
-							
-						
-						</div>
-						
-					</td>
-				</tr>
-				<!--<tr>
-				<td  style="mrgin-bottom:10px">
-				<table width ="100%" cellspacing="0" cellpadding="0" border="0" class="footerbdr" style="height:35px; font-size: 11px;" >
-				<tr><td align=right><img src="images/mahindrassg.gif" height="13" border=0></td></tr>
-				<tr>
-    					
-					<td align="right" height="10"><div ><a href="http://www.zekisolutions.com"><img src="images/blank.png" height="5px" alt="Zeki Solutions" hspace="10" vspace="0" border=0 /></a></div></td>
-				</tr>
-				</table>
-					</td>
-		  		</tr>	-->	
-						
-				
-				</table>
-				</div>
-				</form>
-				
-
-<?php 
-//mysql_close($con);
-$conn=null;
-
-	include("footer.php"); ?>
+		<div class="vms-loc-grid">
+		<?php $counter=0;
+		while($row = $results->fetch()) {
+			$counter++;
+			if($counter < 6){
+				$btnId = 'location1';
+			}else{
+				$btnId = 'location2';
+				$counter=1;
+			}
+		?>
+			<input type="button" class="buttonstyle btn-red vms-loc-btn" id="<?php echo $btnId; ?>" name="<?php echo $row['location_id'] ?>" onClick="myFunction(<?php echo $row['location_id'] ?>)" value="<?php echo $row['location_code']?>">
+		<?php }?>
+		</div>
+	</div>
+</form>
+</div>
 	
