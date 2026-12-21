@@ -413,7 +413,7 @@ function saveAppointment(areAllValid){
 
 </script>
 
-<link rel="stylesheet" href="assets/css/appointment-schedule.css?v=1.1" type="text/css" />
+<link rel="stylesheet" href="assets/css/appointment-schedule.css?v=1.3" type="text/css" />
 
 <div class="vms-appt vms-list">
 <div class="content-body">
@@ -425,6 +425,10 @@ function saveAppointment(areAllValid){
 		<div>
 			<h1 class="vms-page-title">Visitor Management System</h1>
 			<p class="vms-page-sub">Appointments</p>
+		</div>
+		<div class="vms-notice">
+			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+			<span>Notice : Due to some maintenance and security reasons the System will down on 8th and 9th December from 1 PM to 2.30 PM.</span>
 		</div>
 	</div>
 <!-- <label> <b style ="color: blue; font-size : 20px" class="stared">VMS system will be down at 5.30 PM to 8.30 PM on 29th Feb 2024.</b></label>  -->
@@ -500,11 +504,7 @@ function saveAppointment(areAllValid){
 		</div>
 	</section>
 
-	<!-- ================= NOTICE ================= -->
-	<div class="vms-notice">
-		<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
-		<span>Notice : Due to some maintenance and security reasons the System will down on 8th and 9th December from 1 PM to 2.30 PM.</span>
-	</div>
+
 
 	<!-- ================= APPOINTMENT LIST ================= -->
 	<section class="vms-section">
