@@ -353,7 +353,7 @@ function openFunction(url,module, functionalityId,moduleHeader){
     
     
     <!-- BEGIN: Custom CSS-->
-    <link rel="stylesheet" type="text/css" href="assets/css/style.css?v=1.3.1">
+    <link rel="stylesheet" type="text/css" href="assets/css/style.css?v=1.3.2">
     <!-- END: Custom CSS-->
     
         <link rel="stylesheet" type="text/css" href="app-assets/css/plugins/forms/extended/form-extended.css">
@@ -394,7 +394,7 @@ function openFunction(url,module, functionalityId,moduleHeader){
     		
          <div class="row navheaderimg">
          <div class="col-sm-2">       
-         <img src="images/220812 Mahindra Rise WHITE.png" style="width:220px;padding:1.8rem 0px;"></div>
+         <img src="images/220812 Mahindra Rise WHITE.png" class="vms-logo" alt="Mahindra Rise"></div>
         	<div class="col-sm-7">
         		<div class="header-navbar navbar-expand-md navbar navbar-horizontal navbar-fixed navbar-dark navbar-without-dd-arrow navbar-shadow"  role="navigation" data-menu="menu-wrapper">
  
@@ -413,17 +413,21 @@ function openFunction(url,module, functionalityId,moduleHeader){
         	<div class="col-sm-3 navheadercenter">  
         	
         	<!-- LOGOUT CODE -->
+        	<?php
+        	    $vmsUserName = trim((string)$_SESSION['userName']);
+        	    $vmsInitial  = function_exists('mb_substr') ? mb_strtoupper(mb_substr($vmsUserName, 0, 1, 'UTF-8'), 'UTF-8') : strtoupper(substr($vmsUserName, 0, 1));
+        	?>
         	<div class="Logout" >
-        	<div class="dropdown" style="padding:24px;float:right !important">
-  				<button class=""  style="background-color: rgb(38, 37, 36);border:none" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-    				<img src="images/user-line.png" width="32px;" height="32px;" style="background-color:rgb(38, 37, 36);">
+        	<div class="dropdown vms-user">
+  				<button class="vms-user-btn" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+    				<span class="vms-avatar"><?php echo htmlspecialchars($vmsInitial); ?></span>
+    				<span class="vms-user-name"><?php echo htmlspecialchars($vmsUserName); ?></span>
+    				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
   				</button>
-  			<div class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenu2" style="top: 70px;right:0">
-    		<span class="dropdown-item" style="text-transform: uppercase;/*font-family: Saira-Regular;*/ font-family: "Poppins-Regular";" ><?php echo $_SESSION['userName']; echo ' ( '.$_SESSION['userGroup'].' ) '; ?></span>
-  			<?php if ($pageType !=1) { ?> <span class="dropdown-item" style="text-transform: uppercase;/*font-family: Saira-Regular;*/ font-family: "Poppins-Regular"; ><?php echo $locationName; ?></span> <?php }  ?> 
-    		<button class="dropdown-item" name="logout" id="logout" type="submit"><span  style="text-transform: uppercase;/*font-family: Saira-Regular;*/ font-family: "Poppins-Regular";">logout</span></button>
-    		<!--  <a class="dropdown-item" href="logout.php"><i class="ft-power"></i> Logout</a> -->
-  
+  			<div class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenu2">
+    		<span class="dropdown-item vms-menu-meta"><?php echo $_SESSION['userName']; echo ' ( '.$_SESSION['userGroup'].' ) '; ?></span>
+  			<?php if ($pageType !=1) { ?> <span class="dropdown-item vms-menu-meta"><?php echo $locationName; ?></span> <?php }  ?> 
+    		<button class="dropdown-item vms-logout" name="logout" id="logout" type="submit"><span>logout</span></button>
   			</div>
 		</div>
 		</div>
