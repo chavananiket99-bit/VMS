@@ -437,7 +437,6 @@ function saveAppointment(areAllValid){
   margin: 6px 0 0; font-family: "Saira-Bold", "Saira-Regular", sans-serif;
   font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; color: #6b7280;
 }
-.vms-list-panel .vms-page-head > .vms-notice { background: rgba(255,245,246,.92); box-shadow: 0 1px 2px rgba(16,24,40,.04); }
 
 /* white card with the same shadow as the location card */
 .vms-list-panel > .vms-card {
@@ -456,6 +455,63 @@ function saveAppointment(areAllValid){
 }
 .vms-appt .vms-list-panel .btn-red.vms-btn-outline { background-color: #fff !important; border: 1px solid #e31837 !important; color: #e31837; }
 .vms-appt .vms-list-panel .btn-red.vms-btn-outline:hover { background-color: #fff5f6 !important; color: #c8102e; }
+
+/* ---- header: Add Appointments at top right, notice full width under it ---- */
+.vms-list-panel .vms-page-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 16px; }
+.vms-head-actions { display: flex; flex-direction: row-reverse; align-items: center; gap: 14px; flex-wrap: wrap; }
+.vms-head-actions .vms-btn { height: 42px; padding: 0 20px; display: inline-flex; align-items: center; gap: 8px; }
+.vms-head-actions .vms-add-hint img { transform: scaleX(-1); }          /* arrow now points at the button */
+.vms-list-panel .vms-notice.vms-notice-full { width: 100%; margin: 0 0 20px; font-size: 13px; padding: 10px 14px; background: rgba(255,245,246,.92); }
+
+/* ---- filters: a separate tinted panel, so it reads as "controls for the table below" ---- */
+.vms-list-panel .vms-filter-panel {
+  background: #fafbfc; border: 1px solid #e5e7eb; border-radius: 10px; padding: 0 0 4px; margin-bottom: 22px; overflow: hidden;
+}
+.vms-list-panel .vms-filter-panel > .vms-filter-head {
+  margin: 0 0 14px; border-radius: 0; background: #f3f4f6; border: 0; border-bottom: 1px solid #e5e7eb; color: #1f2328;
+}
+.vms-list-panel .vms-filter-panel > .vms-filter-head svg { color: #e31837; }
+.vms-list-panel .vms-filter-panel > .vms-section-body { padding: 0 16px; }
+.vms-list-panel .vms-filter-panel .vms-filter-actions { border-top: 1px dashed #d6d9de; padding: 12px 0 8px; }
+.vms-list-panel .vms-filter-panel .form-control,
+.vms-list-panel .vms-filter-panel .select2-container--default .select2-selection { background-color: #fff; }
+
+/* ---- list: its own block with a title ---- */
+.vms-list-panel .vms-list-panel-box > .vms-toolbar { border-radius: 8px; }
+.vms-list-title { font-size: 15px; font-weight: 600; color: #1f2328; }
+.vms-list-panel .vms-toolbar-left > svg { width: 20px; height: 20px; color: #e31837; }
+
+/* button icons */
+.vms-appt .vms-btn .vms-ico { width: 16px; height: 16px; flex: none; }
+.vms-appt .vms-filter-actions .vms-btn, .vms-appt .vms-toolbar .vms-btn { display: inline-flex; align-items: center; gap: 8px; }
+
+/* ---- table: remove the grey empty band under the header ----
+   with sideways scrolling DataTables keeps a hidden copy of the header inside the body;
+   the header styling was giving that copy padding and a background */
+.vms-list .dataTables_scrollBody table.dataTable thead th, .vms-list .dataTables_scrollBody table.dataTable thead td {
+  padding-top: 0 !important; padding-bottom: 0 !important; border-top: 0 !important; border-bottom: 0 !important;
+  background: transparent !important; line-height: 0 !important; height: 0 !important;
+}
+.vms-list .dataTables_scrollBody table.dataTable thead tr { height: 0 !important; }
+.vms-list .dataTables_scrollBody table.dataTable thead .dataTables_sizing { height: 0 !important; overflow: hidden; }
+.vms-list .dataTables_scrollBody > table { margin-top: 0 !important; }
+
+/* ---- table cell icons ---- */
+.vms-list table.dataTable .vms-ico { width: 16px; height: 16px; flex: none; }
+.vms-list table.dataTable .vms-ico-btn {
+  display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px;
+  border: 1px solid #e5e7eb; border-radius: 6px; background: #fff; color: #1f2328; cursor: pointer;
+}
+.vms-list table.dataTable .vms-ico-btn:hover { border-color: #e31837; color: #e31837; background: #fff5f6; }
+.vms-list table.dataTable .vms-ico-del { color: #e31837; }
+.vms-list table.dataTable a.vms-cell-link { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.vms-list table.dataTable a.vms-cell-pill {
+  display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 15px;
+  font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; text-decoration: none;
+}
+.vms-list table.dataTable a.vms-pill-in  { background: #ecfdf3; color: #067647; border: 1px solid #abefc6; }
+.vms-list table.dataTable a.vms-pill-out { background: #fff5f6; color: #c8102e; border: 1px solid #f5c2ca; }
+.vms-list table.dataTable tbody .btn-red { display: inline-flex; align-items: center; gap: 6px; }
 </style>
 
 <div class="vms-appt vms-list">
@@ -471,17 +527,76 @@ function saveAppointment(areAllValid){
 			<h1 class="vms-page-title">Visitor <span>Management</span> System</h1>
 			<p class="vms-page-sub">Appointments</p>
 		</div>
-		<div class="vms-notice">
+		<div class="vms-head-actions">
+				<?php  if($_SESSION['userGroupCode']=="MR" || $_SESSION['userGroupCode']=="RU"){?>
+				<?php if($locationId !="46"){ ?>
+
+					<?php if($locationId=="36"){?>
+			
+            <a class="btn btn-red vms-btn vms-btn-primary" href="addappointmentMvnChakan.php"><svg class="vms-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add Appointments</span></a> 
+			<!-- <a href="addappointmentMvnChakan.php" style="color: white">&nbsp;<img src='images/add-box-line@3x.png' id="add-icon" width='20px'></a>-->
+            
+			<?php //}else if($locationId == 75 || $locationId == 76 || $locationId == 77 || $locationId == 80){?>
+            <?php }else if($locationId =="86" || $locationId =="87" || $locationId =="88" || $locationId =="91"){ ?>
+			<?php } else{?>
+            
+				<a class="btn btn-red vms-btn vms-btn-primary" href="addappointmentschedule.php"><svg class="vms-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add Appointments</span></a> 
+			<!--		<a href="addappointmentschedule.php" style="color: white">&nbsp;<img src='images/add-box-line@3x.png'  id="add-icon"  width='20px'></a>-->
+			
+            <?php } ?>
+				<?php }else{ ?>
+                
+				<a class="btn btn-red vms-btn vms-btn-primary" href="addappointmentschedulehostmapl.php"><svg class="vms-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add Appointments</span></a> 
+			<!-- <a href="addappointmentschedulehostmapl.php" style="color: white">&nbsp;<img src='images/add-box-line@3x.png'  id="add-icon" width='20px'></a> -->
+				
+                <?php }
+                }else if(($locationId !="46") && (($_SESSION['userGroupCode']=="H")  || ($_SESSION['userGroupCode']=="CM") || ($_SESSION['userGroupCode']=="SU") || ($_SESSION['userGroupCode']=="AT") || ($_SESSION['userGroupCode']=="RUCV") )){?>
+					<?php if($locationId =="36"){?>
+				
+                <a class="btn btn-red vms-btn vms-btn-primary" href="addappointmentschedulehostMVN.php"><svg class="vms-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add Appointments</span></a> 
+           <!-- <a href="addappointmentschedulehostMVN.php" style="color: white">&nbsp;<img src='images/add-box-line@3x.png'  id="add-icon"  width='20px'></a> -->
+				
+                <?php //}else if($locationId == 75 || $locationId == 76 || $locationId == 77 || $locationId == 80){?>
+                <?php }else if($locationId =="86" || $locationId =="87" || $locationId =="88" || $locationId =="91"){ ?>
+				
+                <a class="btn btn-red vms-btn vms-btn-primary" href="addappointmentscheduleHostDefence.php"><svg class="vms-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add Appointments</span></a> 
+			<!-- <a href="addappointmentscheduleHostDefence.php" style="color: white">&nbsp;<img src='images/add-box-line@3x.png'  id="add-icon"  width='20px'></a> -->
+				
+                <?php }else { ?>
+                
+				<a class="btn btn-red vms-btn vms-btn-primary" href="addappointmentschedulehost.php"><svg class="vms-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add Appointments</span></a> 
+			<!-- <a href="addappointmentschedulehost.php" style="color: white">&nbsp;<img src='images/add-box-line@3x.png'  id="add-icon"  width='20px'></a> -->
+            
+				<?php } ?>
+				<?php }else if($locationId =="46" && (($_SESSION['userGroupCode']=="H")  || ($_SESSION['userGroupCode']=="CM") || ($_SESSION['userGroupCode']=="SU") || ($_SESSION['userGroupCode']=="AT") || ($_SESSION['userGroupCode']=="RUCV"))){?>
+				
+                <a class="btn btn-red vms-btn vms-btn-primary" href="addappointmentschedulehostmapl.php"><svg class="vms-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add Appointments</span></a> 
+				<!--	<a href="addappointmentschedulehostmapl.php" style="color: white">&nbsp;<img src='images/add-box-line@3x.png'  id="add-icon"  width='20px'></a> -->
+				
+                <?php } ?>
+                    
+				<?php //if($locationId == 75 || $locationId == 76 || $locationId == 77 || $locationId == 80){?>
+                <?php if($locationId == 86 || $locationId == 87 || $locationId == 88 || $locationId == 91){?>
+				<?php }else { ?>
+					<span class="vms-add-hint"><img src='images/arrow.png' id="arrow" width='20px'>
+				Please click on add to book an Appointment</span>
+                <?php } ?>
+		</div>
+	</div>
+
+	<!-- notice: full width under the title -->
+		<div class="vms-notice vms-notice-full">
 			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
 			<span>Notice : Due to some maintenance and security reasons the System will down on 8th and 9th December from 1 PM to 2.30 PM.</span>
 		</div>
-	</div>
+
 <!-- <label> <b style ="color: blue; font-size : 20px" class="stared">VMS system will be down at 5.30 PM to 8.30 PM on 29th Feb 2024.</b></label>  -->
 
 	<div class="vms-card">
 
-	<!-- ================= FILTERS ================= -->
-	<section class="vms-section">
+	<!-- ================= FILTERS (decide which appointments the list shows) ================= -->
+	<section class="vms-section vms-filter-panel">
+		<div class="vms-section-head vms-filter-head"><svg class="vms-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg><span>Search Filters</span></div>
 		<div class="vms-section-body">
 			<div class="row">
 				<div class="col-md-3 form-group floating-label textfield-box textfield-labels">
@@ -542,8 +657,8 @@ function saveAppointment(areAllValid){
 			<div class="vms-filter-actions">
 				<p class="vms-filter-hint">To Search a visitor, Select Search By option then enter value in Search Box.</p>
 				<div class="vms-actions-btns">
-					<button class="btn btn-red btn-xs vms-btn vms-btn-outline" type="reset" id="filterReset" onclick="resetForm();" value="reset">Reset</button>
-					<button class="btn btn-red btn-xs vms-btn vms-btn-primary" type="submit" id="filterSelected" value="Submit">Go</button>
+					<button class="btn btn-red btn-xs vms-btn vms-btn-outline" type="reset" id="filterReset" onclick="resetForm();" value="reset"><svg class="vms-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Reset</span></button>
+					<button class="btn btn-red btn-xs vms-btn vms-btn-primary" type="submit" id="filterSelected" value="Submit"><svg class="vms-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Go</span></button>
 				</div>
 			</div>
 		</div>
@@ -552,66 +667,14 @@ function saveAppointment(areAllValid){
 
 
 	<!-- ================= APPOINTMENT LIST ================= -->
-	<section class="vms-section">
+	<section class="vms-section vms-list-panel-box">
 		<div class="vms-section-head vms-toolbar">
 			<div class="vms-toolbar-left">
-				<?php  if($_SESSION['userGroupCode']=="MR" || $_SESSION['userGroupCode']=="RU"){?>
-				<?php if($locationId !="46"){ ?>
-
-					<?php if($locationId=="36"){?>
-			
-            <a class="btn btn-red vms-btn vms-btn-primary" href="addappointmentMvnChakan.php">Add Appointments</a> 
-			<!-- <a href="addappointmentMvnChakan.php" style="color: white">&nbsp;<img src='images/add-box-line@3x.png' id="add-icon" width='20px'></a>-->
-            
-			<?php //}else if($locationId == 75 || $locationId == 76 || $locationId == 77 || $locationId == 80){?>
-            <?php }else if($locationId =="86" || $locationId =="87" || $locationId =="88" || $locationId =="91"){ ?>
-			<?php } else{?>
-            
-				<a class="btn btn-red vms-btn vms-btn-primary" href="addappointmentschedule.php">Add Appointments</a> 
-			<!--		<a href="addappointmentschedule.php" style="color: white">&nbsp;<img src='images/add-box-line@3x.png'  id="add-icon"  width='20px'></a>-->
-			
-            <?php } ?>
-				<?php }else{ ?>
-                
-				<a class="btn btn-red vms-btn vms-btn-primary" href="addappointmentschedulehostmapl.php">Add Appointments</a> 
-			<!-- <a href="addappointmentschedulehostmapl.php" style="color: white">&nbsp;<img src='images/add-box-line@3x.png'  id="add-icon" width='20px'></a> -->
-				
-                <?php }
-                }else if(($locationId !="46") && (($_SESSION['userGroupCode']=="H")  || ($_SESSION['userGroupCode']=="CM") || ($_SESSION['userGroupCode']=="SU") || ($_SESSION['userGroupCode']=="AT") || ($_SESSION['userGroupCode']=="RUCV") )){?>
-					<?php if($locationId =="36"){?>
-				
-                <a class="btn btn-red vms-btn vms-btn-primary" href="addappointmentschedulehostMVN.php">Add Appointments</a> 
-           <!-- <a href="addappointmentschedulehostMVN.php" style="color: white">&nbsp;<img src='images/add-box-line@3x.png'  id="add-icon"  width='20px'></a> -->
-				
-                <?php //}else if($locationId == 75 || $locationId == 76 || $locationId == 77 || $locationId == 80){?>
-                <?php }else if($locationId =="86" || $locationId =="87" || $locationId =="88" || $locationId =="91"){ ?>
-				
-                <a class="btn btn-red vms-btn vms-btn-primary" href="addappointmentscheduleHostDefence.php">Add Appointments</a> 
-			<!-- <a href="addappointmentscheduleHostDefence.php" style="color: white">&nbsp;<img src='images/add-box-line@3x.png'  id="add-icon"  width='20px'></a> -->
-				
-                <?php }else { ?>
-                
-				<a class="btn btn-red vms-btn vms-btn-primary" href="addappointmentschedulehost.php">Add Appointments</a> 
-			<!-- <a href="addappointmentschedulehost.php" style="color: white">&nbsp;<img src='images/add-box-line@3x.png'  id="add-icon"  width='20px'></a> -->
-            
-				<?php } ?>
-				<?php }else if($locationId =="46" && (($_SESSION['userGroupCode']=="H")  || ($_SESSION['userGroupCode']=="CM") || ($_SESSION['userGroupCode']=="SU") || ($_SESSION['userGroupCode']=="AT") || ($_SESSION['userGroupCode']=="RUCV"))){?>
-				
-                <a class="btn btn-red vms-btn vms-btn-primary" href="addappointmentschedulehostmapl.php">Add Appointments</a> 
-				<!--	<a href="addappointmentschedulehostmapl.php" style="color: white">&nbsp;<img src='images/add-box-line@3x.png'  id="add-icon"  width='20px'></a> -->
-				
-                <?php } ?>
-                    
-				<?php //if($locationId == 75 || $locationId == 76 || $locationId == 77 || $locationId == 80){?>
-                <?php if($locationId == 86 || $locationId == 87 || $locationId == 88 || $locationId == 91){?>
-				<?php }else { ?>
-					<span class="vms-add-hint"><img src='images/arrow.png' id="arrow" width='20px'>
-				Please click on add to book an Appointment</span>
-                <?php } ?>
+				<svg class="vms-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v16"/></svg><span class="vms-list-title">Appointment List</span>
 			</div>
 			<?php if($_SESSION['userGroupCode']=="MR" || $_SESSION['userGroupCode']=="RU") { ?>
 			<button class="btn btn-red vms-btn vms-btn-outline" onclick="javascript:generateExport();">
-				<span class="d-md-block ">Export Excel</span>
+				<svg class="vms-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span class="d-md-block ">Export Excel</span>
 			</button>
 			<?php }?>
 		</div>
@@ -759,6 +822,16 @@ function saveAppointment(areAllValid){
 var date = new Date();
 var date = new Date((typeof date === "string" ? new Date(date) : date).toLocaleString('en-US', { timeZone: '<?php echo $dateZone ?>', hour24: true }));
 
+
+/* icons used in the table cells */
+var VMS_ICON = {
+	edit: '<svg class="vms-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
+	del: '<svg class="vms-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>',
+	badge: '<svg class="vms-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8 17c.8-1.6 2.2-2.4 4-2.4s3.2.8 4 2.4"/></svg>',
+	cin: '<svg class="vms-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>',
+	cout: '<svg class="vms-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>',
+	add: '<svg class="vms-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M19 8v6M16 11h6"/></svg>'
+};
 
 var rowArray = new Array();
 var tmRowLen = -1;
@@ -918,16 +991,16 @@ $(document).ready(function() {
 
              			{'title': 'Edit',  'data':null, 'visible':true , 'render': function (data, type, full, meta) { 
                          	if (data.dateflag==0){
-//                      			return '<a  class="editor_edit" ><img src="images/edit-2-fill@2x.png" width="15px"> </a>'                             	
+//                      			return '<a  class="editor_edit vms-ico-btn" title="Edit">'+VMS_ICON.edit+'</a>'                             	
                          	<?php //if($locationId == 75 || $locationId == 76 || $locationId == 77 || $locationId == 80){?>
                             <?php if($locationId == 86 || $locationId == 87 || $locationId == 88 || $locationId == 91){ ?>
                              	 if(data.approveFlag == 1){
-                         			return '<a  class="editor_edit" ><img src="images/edit-2-fill@2x.png" width="15px"> </a>'
+                         			return '<a  class="editor_edit vms-ico-btn" title="Edit">'+VMS_ICON.edit+'</a>'
                              	}else{
                          			return '<a  class="" ></a>'
                              	} 
                          		<?php }else{?>
-                         			return '<a  class="editor_edit" ><img src="images/edit-2-fill@2x.png" width="15px"> </a>'
+                         			return '<a  class="editor_edit vms-ico-btn" title="Edit">'+VMS_ICON.edit+'</a>'
                          		<?php }?>
 							}else{
                      			return '<a  class="" ></a>'
@@ -941,7 +1014,7 @@ $(document).ready(function() {
                          	if(data.approveFlag == 0){
                              	if(data.dateflag==0){
                                     if(data.check_in_time==null){
-                                    	return '<a  class="editor_edit" ><img src="images/edit-2-fill@2x.png" width="15px"></a>' 
+                                    	return '<a  class="editor_edit vms-ico-btn" title="Edit">'+VMS_ICON.edit+'</a>' 
                                     }else{
                                     	return '<a  class="" ></a>'
                                     }
@@ -955,7 +1028,7 @@ $(document).ready(function() {
                          	<?php }else{ ?>
                          	if (data.dateflag==0){
                              	 if(data.check_in_time==null){
-                         			return '<a  class="editor_edit" ><img src="images/edit-2-fill@2x.png" width="15px"></a>' 
+                         			return '<a  class="editor_edit vms-ico-btn" title="Edit">'+VMS_ICON.edit+'</a>' 
                      				}else{
                          				return '<a  class="" ></a>'
                      				}
@@ -975,12 +1048,12 @@ $(document).ready(function() {
                                      	if (data.dateflag==0){
                                      	<?php if($locationId == 86 || $locationId == 87 || $locationId == 88 || $locationId == 91 ){ ?>
                                      	  if(data.approveFlag==1){ 
-                                          return '<a  class="print_badge" >View Badge</a>'
+                                          return '<a  class="print_badge vms-cell-link" >'+VMS_ICON.badge+'<span>View Badge</span></a>'
               							  }else{
                                  			return '<a  class="" ></a>'
                                      	  }
                                  		<?php }else{?>
-                                          return '<a  class="print_badge" >View Badge</a>'
+                                          return '<a  class="print_badge vms-cell-link" >'+VMS_ICON.badge+'<span>View Badge</span></a>'
                                  		<?php }?>
                                         }else{
                                  			return '<a  class="" ></a>'
@@ -1005,7 +1078,7 @@ $(document).ready(function() {
                      <?php if(($locationId == 86 || $locationId == 87 || $locationId == 88 || $locationId == 91) && $_SESSION['userGroupCode'] == 'H'){ ?>
                  	 {'title': 'Visitor Name', 'data':null, 'orderable':true , 'visible':true, 'render': function (data, type, full, meta) {
 //           			return '<a  class="view_record" >'+data.first_name+'</a>' 
-				//	return "<center><a class=check>Check Out</a></center></center>" 
+				//	return "<center><a class='check vms-cell-pill vms-pill-out'>"+VMS_ICON.cout+"<span>Check Out</span></a></center></center>" 
                     	 return '<center><a href="#" class="view_record" style ="color: #e50000;" id="visitor_name">'+data.first_name+'</a></center>' 
                     	 }
                  	},
@@ -1102,7 +1175,7 @@ $(document).ready(function() {
                      	
                      	{'title': 'Add Visitor',  'data':null,'orderable':true , 'visible':true , 'render': function (data, type, full, meta) { 
                          	if (data.dateflag==0){ 
-                             	return "<center><a href=# class=get_visitor><button class='btn btn-red'> Add Visitor </button> </a></center>" 
+                             	return "<center><a href=# class=get_visitor><button class='btn btn-red'>"+VMS_ICON.add+"<span>Add Visitor</span></button> </a></center>" 
                              	}else{
                                  	return "<b></b>"
                                 } 
@@ -1113,7 +1186,7 @@ $(document).ready(function() {
                      	<?php }else{?>
                      	{'title': 'Add Visitor',  'data':null,'orderable':true , 'visible':true , 'render': function (data, type, full, meta) { 
                          	if (data.dateflag==0 ){ 
-                             	return "<button class='btn btn-red add_visitor' data-toggle='modal' data-target='#exampleModal' id='btn-show-modal'>Add Visitor</button>" 
+                             	return "<button class='btn btn-red add_visitor' data-toggle='modal' data-target='#exampleModal' id='btn-show-modal'>"+VMS_ICON.add+"<span>Add Visitor</span></button>" 
                              	} else{
                                  	return "<b></b>"
                                 } 
@@ -1134,9 +1207,9 @@ $(document).ready(function() {
                   				    <?php if($locationId == 5) { ?>
                   				  if ((data.check_in_time != null && data.check_out_time == null) || data.check_out_time == "" )
             						{
-            							return "<center><a class=check>Check Out</a></center></center>" 
+            							return "<center><a class='check vms-cell-pill vms-pill-out'>"+VMS_ICON.cout+"<span>Check Out</span></a></center></center>" 
             						}else {
-            							return "<center><a class=check>Check In</a></center>" 
+            							return "<center><a class='check vms-cell-pill vms-pill-in'>"+VMS_ICON.cin+"<span>Check In</span></a></center>" 
             						}
 
                   				    <?php //}else if($locationId == 75 || $locationId == 76 || $locationId == 77 || $locationId == 80){?>
@@ -1144,11 +1217,11 @@ $(document).ready(function() {
 									if(data.approveFlag == 1){
 										if ((data.check_in_time != null && data.check_out_time == null) || data.check_out_time == "" )
                 						{
-                							return "<center><a class=check>Check Out</a></center></center>" 
+                							return "<center><a class='check vms-cell-pill vms-pill-out'>"+VMS_ICON.cout+"<span>Check Out</span></a></center></center>" 
                 						}else if(data.check_out_time != null){
                 							return "<b></b>"
                 						}else {
-                							return "<center><a class=check>Check In</a></center>" 
+                							return "<center><a class='check vms-cell-pill vms-pill-in'>"+VMS_ICON.cin+"<span>Check In</span></a></center>" 
                 						}
                                     }else{
                                     	return "<b></b>"
@@ -1158,28 +1231,28 @@ $(document).ready(function() {
 
                     				  if ((data.check_in_time != null && data.check_out_time == null) || data.check_out_time == "" )
               						{
-              							return "<center><a class=check>Check Out</a></center></center>" 
+              							return "<center><a class='check vms-cell-pill vms-pill-out'>"+VMS_ICON.cout+"<span>Check Out</span></a></center></center>" 
               						}else if(data.check_out_time != null){
               							return "<b></b>"
               						}else {
-              							return "<center><a class=check>Check In</a></center>" 
+              							return "<center><a class='check vms-cell-pill vms-pill-in'>"+VMS_ICON.cin+"<span>Check In</span></a></center>" 
               						}
                   				    
                   				    <?php }?>
                   				    
                   						if ((data.check_in_time != null && data.check_out_time == null) || data.check_out_time == "" )
                   						{
-                  							return "<center><a class=check>Check Out</a></center></center>" 
+                  							return "<center><a class='check vms-cell-pill vms-pill-out'>"+VMS_ICON.cout+"<span>Check Out</span></a></center></center>" 
                   						}else if(data.check_out_time != null){
                   							return "<b></b>"
                   						}else {
-                  							return "<center><a class=check>Check In</a></center>" 
+                  							return "<center><a class='check vms-cell-pill vms-pill-in'>"+VMS_ICON.cin+"<span>Check In</span></a></center>" 
                   						}
                   					}else if(data.dateflag==1 && data.check_in_time != null) {
                   					// alert(data.check_in_time+'   '+data.check_out_time)
                   						if((data.check_in_time != null && data.check_out_time == null) || data.check_out_time == "")
                   						{
-                  							return "<center><button class='btn btn-red check' data-toggle='modal' data-target='#exampleModal1' id='btn-show-modal'>Check Out</button></center></center>" 
+                  							return "<center><button class='btn btn-red check' data-toggle='modal' data-target='#exampleModal1' id='btn-show-modal'>"+VMS_ICON.cout+"<span>Check Out</span></button></center></center>" 
                   						}else {
                   							return "<b></b>"
                   						} 
@@ -1201,14 +1274,14 @@ $(document).ready(function() {
         								<?php //if($locationId == 75 || $locationId == 76 || $locationId == 77 || $locationId == 80){?>
                                         <?php if($locationId == 86 || $locationId == 87 || $locationId == 88 || $locationId == 91){ ?>
 										if(data.dateFlag == 0){
-											return "<center><a href=# class=editor_delete id=delete><img src='images/delete-bin-6-line@2x.png' width='20px'></a></center>" 
+											return "<center><a href=# class='editor_delete vms-ico-btn vms-ico-del' id=delete title='Delete'>"+VMS_ICON.del+"</a></center>" 
 										}else{
                          			 		return '<center><a></a></center>'
 										}
 										<?php }else{ ?>
-										return "<center><a href=# class=editor_delete id=delete><img src='images/delete-bin-6-line@2x.png' width='20px'></a></center>" 
+										return "<center><a href=# class='editor_delete vms-ico-btn vms-ico-del' id=delete title='Delete'>"+VMS_ICON.del+"</a></center>" 
 										<?php } ?>
-//        								return "<center><a href=# class=editor_delete id=delete><img src='images/delete-bin-6-line@2x.png' width='20px'></a></center>" 
+//        								return "<center><a href=# class='editor_delete vms-ico-btn vms-ico-del' id=delete title='Delete'>"+VMS_ICON.del+"</a></center>" 
         							}
         						}else{
                          			return '<center><a></a></center>'
@@ -1226,7 +1299,7 @@ $(document).ready(function() {
                             if(data.approveFlag == 0){
     							if (data.dateflag==0) {
     								if(data.check_in_time==null){ 
-    									return "<center><a href=# class=editor_delete id=delete><img src='images/delete-bin-6-line@2x.png' width='20px'></a></center>" 
+    									return "<center><a href=# class='editor_delete vms-ico-btn vms-ico-del' id=delete title='Delete'>"+VMS_ICON.del+"</a></center>" 
                          			}else{
                              			 return '<center><a></a></center>'
     								}
@@ -1239,7 +1312,7 @@ $(document).ready(function() {
     					   <?php }else{ ?>
     					   if (data.dateflag==0) {
 								if(data.check_in_time==null){ 
-									return "<center><a href=# class=editor_delete id=delete><img src='images/delete-bin-6-line@2x.png' width='20px'></a></center>" 
+									return "<center><a href=# class='editor_delete vms-ico-btn vms-ico-del' id=delete title='Delete'>"+VMS_ICON.del+"</a></center>" 
                     			}else{
                         			 return '<center><a></a></center>'
 								}
@@ -2028,8 +2101,10 @@ for (var i=0; i<imgEl.length; i++) {
        imgEl[i].removeAttribute('data-cfsrc'); //use only if you need to remove data-src attribute after setting src
     }
 }
+if(document.getElementById("add-icon")){
 document.getElementById("add-icon").style.display="initial";
 document.getElementById("add-icon").style.visibility="visible";
+}
 
 document.getElementById("redsq").style.display="initial";
 document.getElementById("redsq").style.visibility="visible";
