@@ -512,6 +512,60 @@ function saveAppointment(areAllValid){
 .vms-list table.dataTable a.vms-pill-in  { background: #ecfdf3; color: #067647; border: 1px solid #abefc6; }
 .vms-list table.dataTable a.vms-pill-out { background: #fff5f6; color: #c8102e; border: 1px solid #f5c2ca; }
 .vms-list table.dataTable tbody .btn-red { display: inline-flex; align-items: center; gap: 6px; }
+
+/* ---- table action icons (Edit, View Badge, Add Visitor, Check In / Out, Delete) ---- */
+.vms-list table.dataTable tbody td { vertical-align: middle; }
+.vms-list table.dataTable tbody td > .vms-ico-btn, .vms-list table.dataTable tbody td center { display: flex; justify-content: center; }
+.vms-list table.dataTable .vms-ico-btn,
+.vms-list table.dataTable .btn.vms-ico-btn {
+  display: inline-flex !important; align-items: center; justify-content: center;
+  width: 32px; height: 32px; min-width: 0; padding: 0 !important; margin: 0 auto;
+  border: 1px solid #e5e7eb !important; border-radius: 6px !important;
+  background: #fff !important; color: #374151 !important; box-shadow: none !important;
+  cursor: pointer; text-decoration: none; transition: background-color .15s, border-color .15s, color .15s;
+}
+.vms-list table.dataTable .vms-ico-btn .vms-ico { width: 16px; height: 16px; }
+.vms-list table.dataTable .vms-ico-btn:hover,
+.vms-list table.dataTable .vms-ico-btn:focus-visible { border-color: #e31837 !important; color: #e31837 !important; background: #fff5f6 !important; outline: none; }
+.vms-list table.dataTable .vms-ico-badge { color: #1d4ed8 !important; }
+.vms-list table.dataTable .vms-ico-badge:hover { border-color: #1d4ed8 !important; color: #1d4ed8 !important; background: #eef4ff !important; }
+.vms-list table.dataTable .vms-ico-in  { color: #067647 !important; border-color: #abefc6 !important; background: #ecfdf3 !important; }
+.vms-list table.dataTable .vms-ico-in:hover { border-color: #067647 !important; color: #067647 !important; background: #d1fadf !important; }
+.vms-list table.dataTable .vms-ico-out { color: #c8102e !important; border-color: #f5c2ca !important; background: #fff5f6 !important; }
+.vms-list table.dataTable .vms-ico-out:hover { border-color: #c8102e !important; background: #ffe4e8 !important; }
+.vms-list table.dataTable .vms-ico-add { color: #e31837 !important; }
+.vms-list table.dataTable a.get_visitor { display: inline-flex; text-decoration: none; }
+
+/* tooltip */
+.vms-tip {
+  position: fixed; z-index: 3000; display: none; pointer-events: none;
+  padding: 5px 9px; border-radius: 5px; background: #1f2328; color: #fff;
+  font-size: 12px; font-weight: 500; line-height: 1.3; white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(16,24,40,.18);
+}
+.vms-tip::after {
+  content: ""; position: absolute; left: 50%; top: 100%; margin-left: -5px;
+  border: 5px solid transparent; border-top-color: #1f2328;
+}
+.vms-tip.vms-tip-below::after { top: auto; bottom: 100%; border-top-color: transparent; border-bottom-color: #1f2328; }
+
+/* ---- compact pagination under the table ---- */
+.vms-list .dataTables_wrapper .dataTables_paginate {
+  display: flex; justify-content: flex-end; float: none; margin: 0 !important; padding: 10px 0 2px !important;
+}
+.vms-list .dataTables_wrapper .dataTables_paginate .pagination { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 !important; padding: 0; list-style: none; }
+.vms-list .dataTables_wrapper .dataTables_paginate .page-item { list-style: none; }
+.vms-list .dataTables_wrapper .dataTables_paginate .page-item .page-link {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 30px; width: auto; height: 30px; padding: 0 8px !important; margin: 0 !important;
+  font-size: 13px; font-weight: 500; line-height: 1; color: #374151;
+  background: #fff; border: 1px solid #e5e7eb !important; border-radius: 6px !important; box-shadow: none !important; text-decoration: none;
+}
+.vms-list .dataTables_wrapper .dataTables_paginate .page-item .page-link:hover { color: #e31837; border-color: #e31837 !important; background: #fff5f6; }
+.vms-list .dataTables_wrapper .dataTables_paginate .page-item.active .page-link { color: #fff; background: #e31837; border-color: #e31837 !important; }
+.vms-list .dataTables_wrapper .dataTables_paginate .page-item.disabled .page-link { color: #9ca3af; background: #f9fafb; opacity: .7; pointer-events: none; }
+.vms-list .dataTables_wrapper .dataTables_paginate .page-link .vms-ico,
+.vms-list .dataTables_wrapper .dataTables_paginate .page-link img { width: 14px; height: 14px; }
 </style>
 
 <div class="vms-appt vms-list">
@@ -833,6 +887,27 @@ var VMS_ICON = {
 	add: '<svg class="vms-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M19 8v6M16 11h6"/></svg>'
 };
 
+/* tooltips for the table icons: one floating tip on the page, so the table's scroll area can't cut it off */
+(function(){
+	var tip = null;
+	function hideTip(){ if(tip){ tip.style.display = 'none'; } }
+	function showTip(e){
+		var el = e.currentTarget, text = el.getAttribute('data-vms-tip');
+		if(!text){ return; }
+		if(!tip){ tip = document.createElement('div'); document.body.appendChild(tip); }
+		tip.className = 'vms-tip'; tip.textContent = text; tip.style.display = 'block';
+		var r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+		var top = r.top - h - 8;
+		if(top < 4){ top = r.bottom + 8; tip.className = 'vms-tip vms-tip-below'; }
+		var left = Math.max(4, Math.min(window.innerWidth - w - 4, r.left + r.width/2 - w/2));
+		tip.style.top = top + 'px'; tip.style.left = left + 'px';
+	}
+	$(document).on('mouseenter focusin', '[data-vms-tip]', showTip)
+	           .on('mouseleave focusout click', '[data-vms-tip]', hideTip);
+	document.addEventListener('scroll', hideTip, true);
+	$(window).on('resize', hideTip);
+})();
+
 var rowArray = new Array();
 var tmRowLen = -1;
 function addDeptRow(rowId)//add dept row
@@ -979,8 +1054,8 @@ $(document).ready(function() {
          "pageLength": 25	,
          language: {
         	    paginate: {
-        	      next: '<img src="images/lessthan.png" />', // or '→'
-        	      previous: '<img src="images/greaterthan.png" />' // or '←' 
+        	      next: '<svg class="vms-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-label="Next"><path d="m9 6 6 6-6 6"/></svg>',
+        	      previous: '<svg class="vms-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-label="Previous"><path d="m15 6-6 6 6 6"/></svg>'
         	    }
         	  },
          
@@ -991,16 +1066,16 @@ $(document).ready(function() {
 
              			{'title': 'Edit',  'data':null, 'visible':true , 'render': function (data, type, full, meta) { 
                          	if (data.dateflag==0){
-//                      			return '<a  class="editor_edit vms-ico-btn" title="Edit">'+VMS_ICON.edit+'</a>'                             	
+//                      			return '<a href="#" class="editor_edit vms-ico-btn" data-vms-tip="Edit" aria-label="Edit">'+VMS_ICON.edit+'</a>'                             	
                          	<?php //if($locationId == 75 || $locationId == 76 || $locationId == 77 || $locationId == 80){?>
                             <?php if($locationId == 86 || $locationId == 87 || $locationId == 88 || $locationId == 91){ ?>
                              	 if(data.approveFlag == 1){
-                         			return '<a  class="editor_edit vms-ico-btn" title="Edit">'+VMS_ICON.edit+'</a>'
+                         			return '<a href="#" class="editor_edit vms-ico-btn" data-vms-tip="Edit" aria-label="Edit">'+VMS_ICON.edit+'</a>'
                              	}else{
                          			return '<a  class="" ></a>'
                              	} 
                          		<?php }else{?>
-                         			return '<a  class="editor_edit vms-ico-btn" title="Edit">'+VMS_ICON.edit+'</a>'
+                         			return '<a href="#" class="editor_edit vms-ico-btn" data-vms-tip="Edit" aria-label="Edit">'+VMS_ICON.edit+'</a>'
                          		<?php }?>
 							}else{
                      			return '<a  class="" ></a>'
@@ -1014,7 +1089,7 @@ $(document).ready(function() {
                          	if(data.approveFlag == 0){
                              	if(data.dateflag==0){
                                     if(data.check_in_time==null){
-                                    	return '<a  class="editor_edit vms-ico-btn" title="Edit">'+VMS_ICON.edit+'</a>' 
+                                    	return '<a href="#" class="editor_edit vms-ico-btn" data-vms-tip="Edit" aria-label="Edit">'+VMS_ICON.edit+'</a>' 
                                     }else{
                                     	return '<a  class="" ></a>'
                                     }
@@ -1028,7 +1103,7 @@ $(document).ready(function() {
                          	<?php }else{ ?>
                          	if (data.dateflag==0){
                              	 if(data.check_in_time==null){
-                         			return '<a  class="editor_edit vms-ico-btn" title="Edit">'+VMS_ICON.edit+'</a>' 
+                         			return '<a href="#" class="editor_edit vms-ico-btn" data-vms-tip="Edit" aria-label="Edit">'+VMS_ICON.edit+'</a>' 
                      				}else{
                          				return '<a  class="" ></a>'
                      				}
@@ -1048,12 +1123,12 @@ $(document).ready(function() {
                                      	if (data.dateflag==0){
                                      	<?php if($locationId == 86 || $locationId == 87 || $locationId == 88 || $locationId == 91 ){ ?>
                                      	  if(data.approveFlag==1){ 
-                                          return '<a  class="print_badge vms-cell-link" >'+VMS_ICON.badge+'<span>View Badge</span></a>'
+                                          return '<a href="#" class="print_badge vms-ico-btn vms-ico-badge" data-vms-tip="View Badge" aria-label="View Badge">'+VMS_ICON.badge+'</a>'
               							  }else{
                                  			return '<a  class="" ></a>'
                                      	  }
                                  		<?php }else{?>
-                                          return '<a  class="print_badge vms-cell-link" >'+VMS_ICON.badge+'<span>View Badge</span></a>'
+                                          return '<a href="#" class="print_badge vms-ico-btn vms-ico-badge" data-vms-tip="View Badge" aria-label="View Badge">'+VMS_ICON.badge+'</a>'
                                  		<?php }?>
                                         }else{
                                  			return '<a  class="" ></a>'
@@ -1078,7 +1153,7 @@ $(document).ready(function() {
                      <?php if(($locationId == 86 || $locationId == 87 || $locationId == 88 || $locationId == 91) && $_SESSION['userGroupCode'] == 'H'){ ?>
                  	 {'title': 'Visitor Name', 'data':null, 'orderable':true , 'visible':true, 'render': function (data, type, full, meta) {
 //           			return '<a  class="view_record" >'+data.first_name+'</a>' 
-				//	return "<center><a class='check vms-cell-pill vms-pill-out'>"+VMS_ICON.cout+"<span>Check Out</span></a></center></center>" 
+				//	return "<center><a href='#' class='check vms-ico-btn vms-ico-out' data-vms-tip='Check Out' aria-label='Check Out'>"+VMS_ICON.cout+"</a></center></center>" 
                     	 return '<center><a href="#" class="view_record" style ="color: #e50000;" id="visitor_name">'+data.first_name+'</a></center>' 
                     	 }
                  	},
@@ -1175,7 +1250,7 @@ $(document).ready(function() {
                      	
                      	{'title': 'Add Visitor',  'data':null,'orderable':true , 'visible':true , 'render': function (data, type, full, meta) { 
                          	if (data.dateflag==0){ 
-                             	return "<center><a href=# class=get_visitor><button class='btn btn-red'>"+VMS_ICON.add+"<span>Add Visitor</span></button> </a></center>" 
+                             	return "<center><a href=# class=get_visitor><button class='btn btn-red vms-ico-btn vms-ico-add' data-vms-tip='Add Visitor' aria-label='Add Visitor'>"+VMS_ICON.add+"</button></a></center>" 
                              	}else{
                                  	return "<b></b>"
                                 } 
@@ -1186,7 +1261,7 @@ $(document).ready(function() {
                      	<?php }else{?>
                      	{'title': 'Add Visitor',  'data':null,'orderable':true , 'visible':true , 'render': function (data, type, full, meta) { 
                          	if (data.dateflag==0 ){ 
-                             	return "<button class='btn btn-red add_visitor' data-toggle='modal' data-target='#exampleModal' id='btn-show-modal'>"+VMS_ICON.add+"<span>Add Visitor</span></button>" 
+                             	return "<center><button class='btn btn-red add_visitor vms-ico-btn vms-ico-add' data-toggle='modal' data-target='#exampleModal' id='btn-show-modal' data-vms-tip='Add Visitor' aria-label='Add Visitor'>"+VMS_ICON.add+"</button></center>" 
                              	} else{
                                  	return "<b></b>"
                                 } 
@@ -1207,9 +1282,9 @@ $(document).ready(function() {
                   				    <?php if($locationId == 5) { ?>
                   				  if ((data.check_in_time != null && data.check_out_time == null) || data.check_out_time == "" )
             						{
-            							return "<center><a class='check vms-cell-pill vms-pill-out'>"+VMS_ICON.cout+"<span>Check Out</span></a></center></center>" 
+            							return "<center><a href='#' class='check vms-ico-btn vms-ico-out' data-vms-tip='Check Out' aria-label='Check Out'>"+VMS_ICON.cout+"</a></center></center>" 
             						}else {
-            							return "<center><a class='check vms-cell-pill vms-pill-in'>"+VMS_ICON.cin+"<span>Check In</span></a></center>" 
+            							return "<center><a href='#' class='check vms-ico-btn vms-ico-in' data-vms-tip='Check In' aria-label='Check In'>"+VMS_ICON.cin+"</a></center>" 
             						}
 
                   				    <?php //}else if($locationId == 75 || $locationId == 76 || $locationId == 77 || $locationId == 80){?>
@@ -1217,11 +1292,11 @@ $(document).ready(function() {
 									if(data.approveFlag == 1){
 										if ((data.check_in_time != null && data.check_out_time == null) || data.check_out_time == "" )
                 						{
-                							return "<center><a class='check vms-cell-pill vms-pill-out'>"+VMS_ICON.cout+"<span>Check Out</span></a></center></center>" 
+                							return "<center><a href='#' class='check vms-ico-btn vms-ico-out' data-vms-tip='Check Out' aria-label='Check Out'>"+VMS_ICON.cout+"</a></center></center>" 
                 						}else if(data.check_out_time != null){
                 							return "<b></b>"
                 						}else {
-                							return "<center><a class='check vms-cell-pill vms-pill-in'>"+VMS_ICON.cin+"<span>Check In</span></a></center>" 
+                							return "<center><a href='#' class='check vms-ico-btn vms-ico-in' data-vms-tip='Check In' aria-label='Check In'>"+VMS_ICON.cin+"</a></center>" 
                 						}
                                     }else{
                                     	return "<b></b>"
@@ -1231,28 +1306,28 @@ $(document).ready(function() {
 
                     				  if ((data.check_in_time != null && data.check_out_time == null) || data.check_out_time == "" )
               						{
-              							return "<center><a class='check vms-cell-pill vms-pill-out'>"+VMS_ICON.cout+"<span>Check Out</span></a></center></center>" 
+              							return "<center><a href='#' class='check vms-ico-btn vms-ico-out' data-vms-tip='Check Out' aria-label='Check Out'>"+VMS_ICON.cout+"</a></center></center>" 
               						}else if(data.check_out_time != null){
               							return "<b></b>"
               						}else {
-              							return "<center><a class='check vms-cell-pill vms-pill-in'>"+VMS_ICON.cin+"<span>Check In</span></a></center>" 
+              							return "<center><a href='#' class='check vms-ico-btn vms-ico-in' data-vms-tip='Check In' aria-label='Check In'>"+VMS_ICON.cin+"</a></center>" 
               						}
                   				    
                   				    <?php }?>
                   				    
                   						if ((data.check_in_time != null && data.check_out_time == null) || data.check_out_time == "" )
                   						{
-                  							return "<center><a class='check vms-cell-pill vms-pill-out'>"+VMS_ICON.cout+"<span>Check Out</span></a></center></center>" 
+                  							return "<center><a href='#' class='check vms-ico-btn vms-ico-out' data-vms-tip='Check Out' aria-label='Check Out'>"+VMS_ICON.cout+"</a></center></center>" 
                   						}else if(data.check_out_time != null){
                   							return "<b></b>"
                   						}else {
-                  							return "<center><a class='check vms-cell-pill vms-pill-in'>"+VMS_ICON.cin+"<span>Check In</span></a></center>" 
+                  							return "<center><a href='#' class='check vms-ico-btn vms-ico-in' data-vms-tip='Check In' aria-label='Check In'>"+VMS_ICON.cin+"</a></center>" 
                   						}
                   					}else if(data.dateflag==1 && data.check_in_time != null) {
                   					// alert(data.check_in_time+'   '+data.check_out_time)
                   						if((data.check_in_time != null && data.check_out_time == null) || data.check_out_time == "")
                   						{
-                  							return "<center><button class='btn btn-red check' data-toggle='modal' data-target='#exampleModal1' id='btn-show-modal'>"+VMS_ICON.cout+"<span>Check Out</span></button></center></center>" 
+                  							return "<center><button class='btn btn-red check vms-ico-btn vms-ico-out' data-toggle='modal' data-target='#exampleModal1' id='btn-show-modal' data-vms-tip='Check Out' aria-label='Check Out'>"+VMS_ICON.cout+"</button></center></center>" 
                   						}else {
                   							return "<b></b>"
                   						} 
@@ -1274,14 +1349,14 @@ $(document).ready(function() {
         								<?php //if($locationId == 75 || $locationId == 76 || $locationId == 77 || $locationId == 80){?>
                                         <?php if($locationId == 86 || $locationId == 87 || $locationId == 88 || $locationId == 91){ ?>
 										if(data.dateFlag == 0){
-											return "<center><a href=# class='editor_delete vms-ico-btn vms-ico-del' id=delete title='Delete'>"+VMS_ICON.del+"</a></center>" 
+											return "<center><a href=# class='editor_delete vms-ico-btn vms-ico-del' id=delete data-vms-tip='Delete' aria-label='Delete'>"+VMS_ICON.del+"</a></center>" 
 										}else{
                          			 		return '<center><a></a></center>'
 										}
 										<?php }else{ ?>
-										return "<center><a href=# class='editor_delete vms-ico-btn vms-ico-del' id=delete title='Delete'>"+VMS_ICON.del+"</a></center>" 
+										return "<center><a href=# class='editor_delete vms-ico-btn vms-ico-del' id=delete data-vms-tip='Delete' aria-label='Delete'>"+VMS_ICON.del+"</a></center>" 
 										<?php } ?>
-//        								return "<center><a href=# class='editor_delete vms-ico-btn vms-ico-del' id=delete title='Delete'>"+VMS_ICON.del+"</a></center>" 
+//        								return "<center><a href=# class='editor_delete vms-ico-btn vms-ico-del' id=delete data-vms-tip='Delete' aria-label='Delete'>"+VMS_ICON.del+"</a></center>" 
         							}
         						}else{
                          			return '<center><a></a></center>'
@@ -1299,7 +1374,7 @@ $(document).ready(function() {
                             if(data.approveFlag == 0){
     							if (data.dateflag==0) {
     								if(data.check_in_time==null){ 
-    									return "<center><a href=# class='editor_delete vms-ico-btn vms-ico-del' id=delete title='Delete'>"+VMS_ICON.del+"</a></center>" 
+    									return "<center><a href=# class='editor_delete vms-ico-btn vms-ico-del' id=delete data-vms-tip='Delete' aria-label='Delete'>"+VMS_ICON.del+"</a></center>" 
                          			}else{
                              			 return '<center><a></a></center>'
     								}
@@ -1312,7 +1387,7 @@ $(document).ready(function() {
     					   <?php }else{ ?>
     					   if (data.dateflag==0) {
 								if(data.check_in_time==null){ 
-									return "<center><a href=# class='editor_delete vms-ico-btn vms-ico-del' id=delete title='Delete'>"+VMS_ICON.del+"</a></center>" 
+									return "<center><a href=# class='editor_delete vms-ico-btn vms-ico-del' id=delete data-vms-tip='Delete' aria-label='Delete'>"+VMS_ICON.del+"</a></center>" 
                     			}else{
                         			 return '<center><a></a></center>'
 								}
