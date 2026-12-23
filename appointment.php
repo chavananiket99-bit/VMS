@@ -414,16 +414,61 @@ function saveAppointment(areAllValid){
 </script>
 
 <link rel="stylesheet" href="assets/css/appointment-schedule.css?v=1.3" type="text/css" />
+<style>
+/* ===== appointment.php - same light theme as the location screens (page only) ===== */
+.vms-list-panel {
+  position: relative; overflow: hidden;
+  padding: 28px 32px 32px; border: 1px solid #eceef2; border-radius: 12px;
+  background:
+    radial-gradient(900px 420px at 100% 0%, rgba(227,24,55,.10), transparent 60%),
+    radial-gradient(700px 380px at 0% 100%, rgba(227,24,55,.06), transparent 60%),
+    linear-gradient(135deg, #ffffff 0%, #fbfbfc 55%, #fff4f5 100%);
+  box-shadow: 0 1px 3px rgba(16,24,40,.06);
+}
+@media (max-width: 575px) { .vms-list-panel { padding: 18px 12px 20px; } }
+
+.vms-list-panel .vms-page-head { align-items: center; margin-bottom: 20px; }
+.vms-list-panel .vms-page-title {
+  font-family: "Saira-Bold", "Saira-Regular", sans-serif;
+  font-size: clamp(24px, 2.6vw, 32px); line-height: 1.15; color: #111;
+}
+.vms-list-panel .vms-page-title span { color: #e31837; }
+.vms-list-panel .vms-page-sub {
+  margin: 6px 0 0; font-family: "Saira-Bold", "Saira-Regular", sans-serif;
+  font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; color: #6b7280;
+}
+.vms-list-panel .vms-page-head > .vms-notice { background: rgba(255,245,246,.92); box-shadow: 0 1px 2px rgba(16,24,40,.04); }
+
+/* white card with the same shadow as the location card */
+.vms-list-panel > .vms-card {
+  padding: 20px 20px 8px; border: 1px solid #e5e7eb; border-radius: 10px; background: #fff;
+  box-shadow: 0 12px 32px rgba(16,24,40,.08), 0 2px 6px rgba(16,24,40,.04);
+}
+@media (max-width: 575px) { .vms-list-panel > .vms-card { padding: 14px 12px 6px; } }
+
+/* toolbar strip in the same light-red tone as the location card footer */
+.vms-list-panel .vms-section-head.vms-toolbar { background: #fff7f8; border: 1px solid #f6dfe3; }
+
+/* buttons in the card (not the table): same style as Proceed / View All Locations */
+.vms-list-panel .vms-filter-actions .vms-btn,
+.vms-list-panel .vms-toolbar .vms-btn {
+  font-family: "Saira-Bold", "Saira-Regular", sans-serif; font-size: 12px; letter-spacing: 1px; text-transform: uppercase;
+}
+.vms-appt .vms-list-panel .btn-red.vms-btn-outline { background-color: #fff !important; border: 1px solid #e31837 !important; color: #e31837; }
+.vms-appt .vms-list-panel .btn-red.vms-btn-outline:hover { background-color: #fff5f6 !important; color: #c8102e; }
+</style>
 
 <div class="vms-appt vms-list">
 <div class="content-body">
 	<form name="BasicForm" id="BasicForm" method="post"
 					onsubmit="return false;">
 
+	<div class="vms-list-panel">
+
 	<!-- ================= PAGE HEADER ================= -->
 	<div class="vms-page-head">
 		<div>
-			<h1 class="vms-page-title">Visitor Management System</h1>
+			<h1 class="vms-page-title">Visitor <span>Management</span> System</h1>
 			<p class="vms-page-sub">Appointments</p>
 		</div>
 		<div class="vms-notice">
@@ -592,6 +637,8 @@ function saveAppointment(areAllValid){
 	</section>
 
 	</div><!-- /.vms-card -->
+
+	</div><!-- /.vms-list-panel -->
 
 					
 					
@@ -924,16 +971,16 @@ $(document).ready(function() {
                      	 
 
                      	<?php if(($_SESSION['userGroupCode']=="RU") || ($_SESSION['userGroupCode']=="MR")){?>
-                             	{'title': 'Print Badge',  'data':null, 'visible':true , 'render': function (data, type, full, meta) { 
+                                {'title': 'Badge',  'data':null, 'visible':true , 'render': function (data, type, full, meta) {
                                      	if (data.dateflag==0){
                                      	<?php if($locationId == 86 || $locationId == 87 || $locationId == 88 || $locationId == 91 ){ ?>
                                      	  if(data.approveFlag==1){ 
-                                     		  return '<a  class="print_badge" >Print Badge</a>'
+                                          return '<a  class="print_badge" >View Badge</a>'
               							  }else{
                                  			return '<a  class="" ></a>'
                                      	  }
                                  		<?php }else{?>
-                             			  return '<a  class="print_badge" >Print Badge</a>'
+                                          return '<a  class="print_badge" >View Badge</a>'
                                  		<?php }?>
                                         }else{
                                  			return '<a  class="" ></a>'
@@ -1244,46 +1291,28 @@ $(document).ready(function() {
 // 		alert(data[schedule_id]+'    '+data[employee_visitor])
 //        	print_badge(check_in,rowId,check_out,appointment_date);
 
-		var randomnumber=Math.floor(Math.random()*100000000); 
-		var location_id = <?php echo $locationId ?>;
-		 
-		<?php if($locationId==29){?>	
-			window.open("/badge4.php?&schedule_id="+data[schedule_id]+"&employee="+data[employee_visitor]+"&print=1&randnum="+randomnumber, "mywindow","status=0,toolbar=0,height=320,width=890,scrollbars=0,resizable='disallow'");
-		<?php } else if($locationId==55){?>
-			window.open("/badgeMT.php?&schedule_id="+data[schedule_id]+"&employee="+data[employee_visitor]+"&print=1&randnum="+randomnumber, "mywindow","status=0,toolbar=0,height=320,width=890,scrollbars=0,resizable='disallow'");
-		<?php } else if($locationId==46){?>
-			window.open("/badgenew1.php?&schedule_id="+data[schedule_id]+"&employee="+data[employee_visitor]+"&print=1&randnum="+randomnumber, "mywindow","status=0,toolbar=0,height=320,width=890,scrollbars=0,resizable='disallow'");
-		<?php } else if($locationId==1){?>
-			window.open("/badgeMRV.php?&schedule_id="+data[schedule_id]+"&employee="+data[employee_visitor]+"&print=1&randnum="+randomnumber, "mywindow","status=0,toolbar=0,height=320,width=890,scrollbars=0,resizable='disallow'");
-		<?php } else if($locationId==25){?>   
-			window.open("/badge-asnsk.php?&schedule_id="+data[schedule_id]+"&employee="+data[employee_visitor]+"&print=1&randnum="+randomnumber, "mywindow","status=0,toolbar=0,height=320,width=890,scrollbars=0,resizable='disallow'");
-		<?php } else if($locationId==39){?>
-			window.open("/badgenew.php?&schedule_id="+data[schedule_id]+"&employee="+data[employee_visitor]+"&print=1&randnum="+randomnumber, "mywindow","status=0,toolbar=0,height=320,width=890,scrollbars=0,resizable='disallow'");
-		<?php } else if($locationId==83){?>
-			window.open("/mana_badge.php?&schedule_id="+data[schedule_id]+"&employee="+data[employee_visitor]+"&print=1&randnum="+randomnumber, "mywindow","status=0,toolbar=0,height=320,width=890,scrollbars=0,resizable='disallow'");
-		<?php } else if($locationId==84){?>
-			window.open("/magna_badge.php?&schedule_id="+data[schedule_id]+"&employee="+data[employee_visitor]+"&print=1&randnum="+randomnumber, "mywindow","status=0,toolbar=0,height=320,width=890,scrollbars=0,resizable='disallow'");
-		<?php } else if($locationId==53){?>
-			window.open("/badge5.php?&schedule_id="+data[schedule_id]+"&employee="+data[employee_visitor]+"&print=1&randnum="+randomnumber, "mywindow","status=0,toolbar=0,height=320,width=890,scrollbars=0,resizable='disallow'");
-		<?php } else if($locationId==56){?>
-			window.open("/mhelbadge.php?&schedule_id="+data[schedule_id]+"&employee="+data[employee_visitor]+"&mvmlPassNo="+mvmlPassNo+"&print=1&randnum="+randomnumber, "mywindow","status=0,toolbar=0,height=320,width=890,scrollbars=0,resizable='disallow'");
-		<?php } else if($locationId==54){?>   
-			window.open("/badge_jaipur.php?&schedule_id=<?php echo htmlspecialchars($_REQUEST["schedule_id"]) ?>&employee=<?php echo htmlspecialchars($employee_visitor) ?>&print=1&randnum="+randomnumber, "mywindow","status=0,toolbar=0,height=320,width=890,scrollbars=0,resizable='disallow'");
-    	<?php } else if($locationId==85){?>
-			window.open("/stcbadge.php?&schedule_id="+data[schedule_id]+"&employee="+data[employee_visitor]+"&mvmlPassNo="+mvmlPassNo+"&print=1&randnum="+randomnumber, "mywindow","status=0,toolbar=0,height=320,width=890,scrollbars=0,resizable='disallow'");
-		<?php } else if($locationId==64){?>
-			window.open("/badge1.php?&schedule_id="+data[schedule_id]+"&employee="+data[employee_visitor]+"&mvmlPassNo="+mvmlPassNo+"&print=1&randnum="+randomnumber, "mywindow","status=0,toolbar=0,height=320,width=890,scrollbars=0,resizable='disallow'");
-		<?php } else if($locationId==38){?>
-			window.open("/accelobadge.php?&schedule_id="+data[schedule_id]+"&employee="+data[employee_visitor]+"&print=1&randnum="+randomnumber, "mywindow","status=0,toolbar=0,height=320,width=890,scrollbars=0,resizable='disallow'");
-		<?php }else if($locationId==36){?>
-				window.open("/MVMLCHAKANbadge.php?&schedule_id="+data[schedule_id]+"&employee="+data[employee_visitor]+"&mvmlPassNo="+mvmlPassNo+"&print=1&randnum="+randomnumber, "mywindow","status=0,toolbar=0,height=550,width=1500,scrollbars=0,resizable='disallow'");
-		<?php } else if($locationId==61 || $locationId==62 ){?>
-			window.open("/badgevemtchakan.php?&schedule_id="+data[schedule_id]+"&employee="+data[employee_visitor]+"&mvmlPassNo="+mvmlPassNo+"&print=1&randnum="+randomnumber, "mywindow","status=0,toolbar=0,height=550,width=1500,scrollbars=0,resizable='disallow'");
-		<?php } else if($locationId==5){?>
-			window.open("badgeasknd.php?&schedule_id="+data[schedule_id]+"&employee="+data[employee_visitor]+"&print=1&randnum="+randomnumber, "mywindow","status=0,toolbar=0,height=320,width=890,scrollbars=0,resizable='disallow'");
-        <?php } else{?>
-			window.open("badge1.php?&schedule_id="+data[schedule_id]+"&employee="+data[employee_visitor]+"&print=1&randnum="+randomnumber, "mywindow","status=0,toolbar=0,height=320,width=890,scrollbars=0,resizable='disallow'");
-		<?php } ?>
+		<?php
+		$badgePages = array(
+			29 => 'badge4.php', 55 => 'badgeMT.php', 46 => 'badgenew1.php',
+			1 => 'badgeMRV.php', 25 => 'badge-asnsk.php', 39 => 'badgenew.php',
+			83 => 'mana_badge.php', 84 => 'magna_badge.php', 53 => 'badge5.php',
+			56 => 'mhelbadge.php', 54 => 'badge_jaipur.php', 85 => 'stcbadge.php',
+			64 => 'badge1.php', 38 => 'accelobadge.php', 36 => 'MVMLCHAKANbadge.php',
+			61 => 'badgevemtchakan.php', 62 => 'badgevemtchakan.php', 5 => 'badgeasknd.php'
+		);
+		$badgePage = isset($badgePages[$locationId]) ? $badgePages[$locationId] : 'badge1.php';
+		?>
+		var badgeParams = new URLSearchParams({
+			schedule_id: data[schedule_id],
+			employee: data[employee_visitor],
+			print: '',
+			preview: '1',
+			randnum: Math.floor(Math.random() * 100000000)
+		});
+		if (data[mvmlPassno] != null) {
+			badgeParams.set('mvmlPassNo', data[mvmlPassno]);
+		}
+		window.open(<?php echo json_encode($badgePage); ?> + '?' + badgeParams.toString(), '_blank');
 		
 	    
     } ); 
@@ -1845,6 +1874,9 @@ function contacts(clientId)
 
 
 </script>
+
+<!--END SOURCE CODE FOR EXAMPLE =============================== -->
+<?php include("footer.php"); ?>
 
 
 
